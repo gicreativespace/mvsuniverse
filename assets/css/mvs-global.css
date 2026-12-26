@@ -313,7 +313,7 @@ body{background-color:var(--mvs-bg);color:var(--mvs-text);transition:background-
 :root[data-theme="dark"] .mvs-chat-intro,:root[data-theme="dark"] .mvs-page-hero,:root[data-theme="dark"] .mvs-content-panel{background:var(--mvs-surface)!important;border-color:var(--mvs-border)!important;color:var(--mvs-text)!important}
 :root[data-theme="dark"] .mvs-chat-intro h2,:root[data-theme="dark"] .mvs-chat-intro p,:root[data-theme="dark"] .mvs-page-hero h1,:root[data-theme="dark"] .mvs-page-hero p{color:var(--mvs-text)!important}
 :root[data-theme="dark"] .mvs-chat-intro button{background:#e8def6;color:#241b30}
-:root[data-theme="dark"] .hero{background:linear-gradient(115deg,rgba(12,14,29,.9),rgba(20,18,38,.82) 48%,rgba(10,24,36,.88)),url("assets/images/universe-background.webp") center/cover no-repeat!important;color:#fffdf5}
+:root[data-theme="dark"] .hero{background:linear-gradient(115deg,rgba(12,14,29,.9),rgba(20,18,38,.82) 48%,rgba(10,24,36,.88)),url("../images/universe-background.webp") center/cover no-repeat!important;color:#fffdf5}
 :root[data-theme="dark"] .hero h1,:root[data-theme="dark"] .hero h2,:root[data-theme="dark"] .hero p,:root[data-theme="dark"] .lead,:root[data-theme="dark"] .vision{color:#fffdf5!important}
 :root[data-theme="dark"] .world{background:linear-gradient(155deg,#24243a,#171a2a 90%)!important;border-color:var(--mvs-border)!important;color:#fffdf5!important;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 :root[data-theme="dark"] .world h3,:root[data-theme="dark"] .world p,:root[data-theme="dark"] .world small{color:#eee9f4!important}
