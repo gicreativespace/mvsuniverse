@@ -372,6 +372,8 @@
         // Sequential journey: wish -> fade -> orbit -> reveal home. No effects overlap.
         welcome.classList.add('is-message-fading');
         window.setTimeout(() => {
+          // Permanently hide the completed wish before Orbit starts; prevents it reappearing on Home Reveal.
+          if (wishSection) wishSection.hidden = true;
           welcome.classList.remove('is-wishing', 'is-message-fading');
           welcome.classList.add('is-orbiting');
           window.setTimeout(() => {
