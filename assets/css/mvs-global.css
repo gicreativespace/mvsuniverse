@@ -29,3 +29,7 @@
 .mvs-hide-old-nav .mvs-original-header #languageToggle,
 .mvs-hide-old-nav .mvs-original-header #langToggle{display:none!important}
 .mvs-hide-old-nav>footer:not(.mvs-global-footer){display:none!important}
+
+.mvs-global-header:before{display:none!important}
+.mvs-hide-old-nav .mvs-original-header nav,
+.mvs-hide-old-nav .mvs-original-header .topbar{display:none!important}
