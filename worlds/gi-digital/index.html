@@ -109,25 +109,22 @@ function initials(name){ return name.split(/\s+/).filter(Boolean).slice(0,2).map
 function safeUrl(value){ try { const u = new URL(value); return ["http:","https:"].includes(u.protocol) ? u.href : ""; } catch(e){ return ""; } }
 function escapeHtml(value){ return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function render(){
-  const lang = localStorage.getItem("mvs-universe-language") || "te";\n  const term = search.value.trim().toLowerCase();
-  const shown = PROJECTS.filter(p => [p.client,p.specialty,p.category,(p.services||[]).join(" ")].join(" ").toLowerCase().includes(term));
-  count.textContent = lang==="te" ? `${shown.length} ప్రాజెక్టులు` : `${shown.length} ${shown.length===1?"project":"projects"}`;
-  if(!shown.length){ grid.innerHTML = '<div class="empty">${lang==="te"?"సరిపోలే ప్రాజెక్టులు లేవు. మరో పదంతో వెతకండి.":"No matching projects. Try another search."}</div>'; return; }
+  const lang = localStorage.getItem("mvs-universe-language") || "te";
+  const term = search.value.trim().toLowerCase();
+  const shown = PROJECTS.filter(p => [p.client,p.specialty,p.category,(p.services||[]).join(" "),(p.servicesTe||[]).join(" ")].join(" ").toLowerCase().includes(term));
+  count.textContent = lang==="te" ? shown.length+" ప్రాజెక్టులు" : shown.length+" "+(shown.length===1?"project":"projects");
+  if(!shown.length){ grid.innerHTML = '<div class="empty">'+(lang==="te"?"సరిపోలే ప్రాజెక్టులు లేవు. మరో పదంతో వెతకండి.":"No matching projects. Try another search.")+'</div>'; return; }
   grid.innerHTML = shown.map(p => {
     const url = safeUrl(p.workUrl || "");
-    const services = (lang==="te"?(p.servicesTe||p.services):(p.services||[])).map(s=>`<span class="tag">${escapeHtml(s)}</span>`).join("");
-    return `<article class="card">
-      <div class="card-top"><div class="monogram">${escapeHtml(initials(p.client))}</div><span class="category">${escapeHtml(lang==="te"?(p.categoryTe||p.category):(p.category || "Client project"))}</span></div>
-      <h3>${escapeHtml(p.client)}</h3>
-      <p class="specialty">${escapeHtml(lang==="te"?(p.specialtyTe||p.specialty):p.specialty)}</p>
-      <div class="services-title">${lang==="te"?"మా సేవలు":"Work we offer"}</div><div class="tags">${services || '<span class="tag">${lang==="te"?"వివరాలు త్వరలో":"Details coming soon"}</span>'}</div>
-      <div class="card-bottom">
-        ${url ? `<a class="work-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${lang==="te"?"మా పనిని చూడండి ↗":"View our work ↗"}</a>` : `<span class="work-link" style="color:#8a93a1;font-weight:650">${lang==="te"?"పని వివరాలు త్వరలో":"Work showcase coming soon"}</span>`}
-      </div>
-    </article>`;
+    const services = (lang==="te"?(p.servicesTe||p.services):(p.services||[])).map(s=>'<span class="tag">'+escapeHtml(s)+'</span>').join("");
+    const category = lang==="te"?(p.categoryTe||p.category):(p.category||"Client project");
+    const specialty = lang==="te"?(p.specialtyTe||p.specialty):p.specialty;
+    const workLink = url ? '<a class="work-link" href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer">'+(lang==="te"?"మా పనిని చూడండి ↗":"View our work ↗")+'</a>' : '<span class="work-link" style="color:#8a93a1;font-weight:650">'+(lang==="te"?"పని వివరాలు త్వరలో":"Work showcase coming soon")+'</span>';
+    return '<article class="card"><div class="card-top"><div class="monogram">'+escapeHtml(initials(p.client))+'</div><span class="category">'+escapeHtml(category)+'</span></div><h3>'+escapeHtml(p.client)+'</h3><p class="specialty">'+escapeHtml(specialty)+'</p><div class="services-title">'+(lang==="te"?"మా సేవలు":"Work we offer")+'</div><div class="tags">'+(services||'<span class="tag">'+(lang==="te"?"వివరాలు త్వరలో":"Details coming soon")+'</span>')+'</div><div class="card-bottom">'+workLink+'</div></article>';
   }).join("");
 }
-search.addEventListener("input",render);\nwindow.addEventListener("storage",render);\nwindow.addEventListener("mvs-language-change",render);
+search.addEventListener("input",render);
+window.addEventListener("mvs-language-change",render);
 render();
 </script>
 <script src="../../assets/js/mvs-global.js"></script>
