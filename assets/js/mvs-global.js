@@ -337,22 +337,23 @@
       const form = welcome.querySelector('[data-welcome-form]');
       const nameInput = welcome.querySelector('#mvs-welcome-name');
       const wishSection = welcome.querySelector('[data-welcome-wish]');
+      const wishGreeting = welcome.querySelector('[data-wish-greeting]');
       const wishTitle = welcome.querySelector('[data-wish-title]');
-      const wishMessage = welcome.querySelector('[data-wish-message]');
+      const wishLines = [1,2,3].map(number => welcome.querySelector('[data-wish-line="' + number + '"]'));
       let visitorName = '';
       let entryStarted = false;
       const renderWish = () => {
         const isTelugu = lang === 'te';
-        wishTitle.textContent = visitorName
+        wishGreeting.textContent = visitorName
           ? (isTelugu ? 'నమస్కారం, ' + visitorName + ' గారు!' : 'Namaskaram, ' + visitorName + '!')
-          : (isTelugu ? 'మన విశ్వంలోకి మీకు స్వాగతం!' : 'Welcome to our Universe!');
-        wishMessage.textContent = visitorName
-          ? (isTelugu
-              ? 'మన MVS UNIVERSE సందర్శనకు స్వాగతం. మీ ఆలోచనలకు కొత్త దారులు… మీ అన్వేషణకు కొత్త వెలుగులు… మీ ప్రయాణానికి మా శుభాకాంక్షలు!'
-              : 'Welcome to MVS UNIVERSE. May new paths open for your ideas, new light guide your explorations, and inspiration accompany your journey!')
-          : (isTelugu
-              ? 'మీ ప్రయాణం ఆనందంగా, స్ఫూర్తిదాయకంగా సాగాలని కోరుకుంటున్నాం.'
-              : 'May your journey be joyful and filled with inspiration.');
+          : (isTelugu ? 'నమస్కారం!' : 'Namaskaram!');
+        wishTitle.textContent = isTelugu
+          ? 'మన విశ్వంలోకి మీకు హృదయపూర్వక స్వాగతం!'
+          : 'A heartfelt welcome to our Universe!';
+        const lines = isTelugu
+          ? ['మీ ఆలోచనలకు కొత్త దారులు…','మీ అన్వేషణకు కొత్త ప్రపంచాలు…','మీ ప్రయాణానికి మా శుభాకాంక్షలు!']
+          : ['New paths for your ideas…','New worlds for your explorations…','Our best wishes for your journey!'];
+        wishLines.forEach((line,index) => { if (line) line.textContent = lines[index]; });
       };
       const finishEntry = () => {
         welcome.hidden = true;
