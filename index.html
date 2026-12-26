@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="te"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f0ff"><title>MVS Universe | మనం · విశ్వం · సూక్ష్మం</title>\n<script>
+<html lang="te"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f0ff"><title>MVS Universe | మనం · విశ్వం · సూక్ష్మం</title>
+<script>
 (function(){
   try {
     var saved=localStorage.getItem('mvs-universe-theme');
@@ -83,7 +84,8 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 <meta property="og:image" content="https://gicreativespace.github.io/mvsuniverse/assets/logo/mvs-universe-logo.webp">
 <meta name="twitter:card" content="summary_large_image">
 </head><body>
-<section id="mvs-welcome-screen" hidden aria-label="MVS Universe welcome">\n  <button class="mvs-theme-toggle mvs-welcome-theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme"></button>
+<section id="mvs-welcome-screen" hidden aria-label="MVS Universe welcome">
+  <button class="mvs-theme-toggle mvs-welcome-theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme"></button>
   <div class="mvs-welcome-card">
     <div class="mvs-welcome-intro" data-welcome-intro>
       <div class="mvs-welcome-brand">
@@ -104,8 +106,13 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
       </form>
     </div>
     <section class="mvs-welcome-wish" data-welcome-wish hidden aria-live="polite">
-      <h2 data-wish-title></h2>
-      <p data-wish-message></p>
+      <h2 class="mvs-wish-greeting" data-wish-greeting></h2>
+      <h2 class="mvs-wish-heading" data-wish-title></h2>
+      <p class="mvs-wish-lines">
+        <span data-wish-line="1"></span>
+        <span data-wish-line="2"></span>
+        <span data-wish-line="3"></span>
+      </p>
     </section>
     <div class="mvs-orbit-stage" aria-hidden="true">
       <span class="mvs-orbit-ring mvs-orbit-ring-one"></span>
