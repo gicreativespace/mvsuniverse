@@ -69,7 +69,7 @@
   const header = document.createElement('header');
   header.className = 'mvs-global-header';
   header.innerHTML =
-    '<a class="mvs-brand" href="' + url('index.html') + '" aria-label="MVS Universe home"><img class="mvs-brand-logo" src="' + url('assets/logo/mvs-universe-logo.webp') + '" alt="MVS Universe"></a>' +
+    '<a class="mvs-brand" href="' + url('index.html') + '" aria-label="MVS Universe home"><img class="mvs-brand-logo" src="' + url('assets/logo/favicon.ico') + '" alt="MVS Universe"></a>' +
     '<nav class="mvs-nav" id="mvs-nav" aria-label="Main navigation">' +
       '<a href="' + url('index.html') + '" data-mvs="universe"></a>' +
       '<a href="' + url('index.html') + '#meetho-maa-maata" data-mvs="words"></a>' +
@@ -77,7 +77,7 @@
         spaces.map(s => '<a class="mvs-space-menu-card" href="' + url(s.href) + '"><img src="' + url('assets/images/' + s.image) + '" alt="" loading="lazy"><span class="mvs-space-menu-copy"><strong>' + s.te + '</strong><small>' + s.elementTe + ' · ' + s.descTe + '</small></span></a>').join('') +
       '</div></div>' +
       '<a href="' + url('pages/about.html') + '" data-mvs="about"></a><a href="' + url('pages/contact.html') + '" data-mvs="contact"></a>' +
-    '</nav><div class="mvs-header-actions"><button class="mvs-install" id="mvs-install" type="button" hidden><img class="mvs-install-logo" src="' + url('assets/logo/mvs-universe-logo.webp') + '" alt="" aria-hidden="true"><span>Install App</span></button><button class="mvs-theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme"></button><button class="mvs-language" id="mvs-language" type="button"></button><button class="mvs-menu-button" id="mvs-menu" type="button" aria-expanded="false" aria-label="Open navigation">☰</button></div>';
+    '</nav><div class="mvs-header-actions"><button class="mvs-install" id="mvs-install" type="button" hidden><img class="mvs-install-logo" src="' + url('assets/logo/favicon.ico') + '" alt="" aria-hidden="true"><span>Install App</span></button><button class="mvs-theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme"></button><button class="mvs-language" id="mvs-language" type="button"></button><button class="mvs-menu-button" id="mvs-menu" type="button" aria-expanded="false" aria-label="Open navigation">☰</button></div>';
   document.body.insertBefore(header, document.body.firstChild);
   document.body.classList.add('mvs-hide-old-nav');
   const oldHeader = Array.from(document.body.children).find(el => el.tagName === 'HEADER' && !el.classList.contains('mvs-global-header'));
@@ -295,18 +295,18 @@
   const appleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   if (installButton) {
     installButton.setAttribute('aria-label','Install MVS Universe');
-    installButton.hidden = installed() || (!installPrompt && !appleMobile);
+    installButton.hidden = installed();
     installButton.addEventListener('click', async () => {
       if (installPrompt) {
         const prompt = installPrompt;
         installPrompt = null;
         try { await prompt.prompt(); await prompt.userChoice; } catch (_) {}
         installButton.hidden = true;
-      } else if (appleMobile && !installed()) {
+      } else if (!installed()) {
         const dialog = document.createElement('dialog');
         dialog.className = 'mvs-install-help';
         dialog.innerHTML = '<h2>Install MVS UNIVERSE</h2><p></p><button type="button">OK</button>';
-        dialog.querySelector('p').textContent = lang === 'te' ? 'Safariలో Share నొక్కి, Add to Home Screen ఎంచుకోండి.' : 'In Safari, tap Share, then Add to Home Screen.';
+        dialog.querySelector('p').textContent = lang === 'te' ? 'బ్రౌజర్ మెనూలో Install app లేదా Add to Home screen ఎంచుకోండి (అందుబాటులో ఉంటే).' : 'Open your browser menu and choose Install app or Add to Home screen, if available.';
         dialog.querySelector('button').addEventListener('click', () => dialog.close());
         dialog.addEventListener('close', () => dialog.remove(), {once:true});
         document.body.appendChild(dialog);
