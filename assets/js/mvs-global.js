@@ -288,17 +288,62 @@
   }
   applyLanguage();
 
+  // First-visit welcome: optional name, personalized wish, then the cosmic-orbit entry.
   const welcome = document.getElementById('mvs-welcome-screen');
-  let welcomeSeen = false;
-  try { welcomeSeen = sessionStorage.getItem('mvs-universe-welcome-seen') === '1'; } catch (_) {}
-  if (welcome && !welcomeSeen) {
-    welcome.hidden = false;
-    const enter = welcome.querySelector('[data-enter-universe]');
-    const dismiss = () => {
-      welcome.hidden = true;
-      try { sessionStorage.setItem('mvs-universe-welcome-seen','1'); } catch (_) {}
-    };
-    enter?.addEventListener('click', dismiss);
-    welcome.querySelector('[data-skip-welcome]')?.addEventListener('click', dismiss);
+  if (welcome) {
+    const seenKey = 'mvs-universe-welcome-completed';
+    let seen = false;
+    try { seen = localStorage.getItem(seenKey) === '1'; }
+    catch (_) { try { seen = sessionStorage.getItem(seenKey) === '1'; } catch (_) {} }
+    if (!seen) {
+      welcome.hidden = false;
+      document.body.classList.add('mvs-welcome-open');
+      const form = welcome.querySelector('[data-welcome-form]');
+      const nameInput = welcome.querySelector('#mvs-welcome-name');
+      const wish = welcome.querySelector('[data-welcome-wish]');
+      const wishTitle = welcome.querySelector('[data-wish-title]');
+      const wishMessage = welcome.querySelector('[data-wish-message]');
+      const wishEnter = welcome.querySelector('[data-wish-enter]');
+      let visitorName = '';
+      const renderWish = () => {
+        const isTelugu = lang === 'te';
+        wishTitle.textContent = visitorName
+          ? (isTelugu ? 'నమస్కారం, ' + visitorName + ' గారు!' : 'Namaskaram, ' + visitorName + '!')
+          : (isTelugu ? 'మన విశ్వంలోకి మీకు స్వాగతం!' : 'Welcome to our Universe!');
+        wishMessage.textContent = visitorName
+          ? (isTelugu
+              ? 'మన MVS UNIVERSE సందర్శనకు స్వాగతం. మీ ఆలోచనలకు కొత్త దారులు… మీ అన్వేషణకు కొత్త వెలుగులు… మీ ప్రయాణానికి మా శుభాకాంక్షలు!'
+              : 'Welcome to MVS UNIVERSE. May new paths open for your ideas, new light guide your explorations, and inspiration accompany your journey!')
+          : (isTelugu
+              ? 'మీ ప్రయాణం ఆనందంగా, స్ఫూర్తిదాయకంగా సాగాలని కోరుకుంటున్నాం.'
+              : 'May your journey be joyful and filled with inspiration.');
+      };
+      form?.addEventListener('submit', event => {
+        event.preventDefault();
+        visitorName = (nameInput?.value || '').trim().slice(0, 60);
+        form.hidden = true;
+        wish.hidden = false;
+        renderWish();
+      });
+      window.addEventListener('mvs-language-change', renderWish);
+      wishEnter?.addEventListener('click', () => {
+        if (welcome.classList.contains('is-entering')) return;
+        welcome.classList.add('is-entering');
+        const finish = () => {
+          welcome.hidden = true;
+          document.body.classList.remove('mvs-welcome-open');
+          try { localStorage.setItem(seenKey, '1'); }
+          catch (_) { try { sessionStorage.setItem(seenKey, '1'); } catch (_) {} }
+          welcome.classList.remove('is-entering');
+        };
+        window.setTimeout(finish, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1900);
+      });
+      const placeholder = () => {
+        if (!nameInput) return;
+        nameInput.placeholder = lang === 'te' ? nameInput.dataset.placeholderTe : nameInput.dataset.placeholderEn;
+      };
+      placeholder();
+      window.addEventListener('mvs-language-change', placeholder);
+    }
   }
 })();
