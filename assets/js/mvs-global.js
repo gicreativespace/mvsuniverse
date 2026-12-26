@@ -69,7 +69,7 @@
   const header = document.createElement('header');
   header.className = 'mvs-global-header';
   header.innerHTML =
-    '<a class="mvs-brand" href="' + url('index.html') + '" aria-label="MVS Universe home"><strong>MVS</strong><span>UNIVERSE</span></a>' +
+    '<a class="mvs-brand" href="' + url('index.html') + '" aria-label="MVS Universe home"><img class="mvs-brand-logo" src="' + url('assets/logo/mvs-universe-logo.webp') + '" alt="MVS Universe"></a>' +
     '<nav class="mvs-nav" id="mvs-nav" aria-label="Main navigation">' +
       '<a href="' + url('index.html') + '" data-mvs="universe"></a>' +
       '<a href="' + url('index.html') + '#meetho-maa-maata" data-mvs="words"></a>' +
@@ -77,7 +77,7 @@
         spaces.map(s => '<a class="mvs-space-menu-card" href="' + url(s.href) + '"><img src="' + url('assets/images/' + s.image) + '" alt="" loading="lazy"><span class="mvs-space-menu-copy"><strong>' + s.te + '</strong><small>' + s.elementTe + ' · ' + s.descTe + '</small></span></a>').join('') +
       '</div></div>' +
       '<a href="' + url('pages/about.html') + '" data-mvs="about"></a><a href="' + url('pages/contact.html') + '" data-mvs="contact"></a>' +
-    '</nav><div class="mvs-header-actions"><button class="mvs-install" id="mvs-install" type="button" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Install App</span></button><button class="mvs-theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme"></button><button class="mvs-language" id="mvs-language" type="button"></button><button class="mvs-menu-button" id="mvs-menu" type="button" aria-expanded="false" aria-label="Open navigation">☰</button></div>';
+    '</nav><div class="mvs-header-actions"><button class="mvs-install" id="mvs-install" type="button" hidden><img class="mvs-install-logo" src="' + url('assets/logo/mvs-universe-logo.webp') + '" alt="" aria-hidden="true"><span>Install App</span></button><button class="mvs-theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme"></button><button class="mvs-language" id="mvs-language" type="button"></button><button class="mvs-menu-button" id="mvs-menu" type="button" aria-expanded="false" aria-label="Open navigation">☰</button></div>';
   document.body.insertBefore(header, document.body.firstChild);
   document.body.classList.add('mvs-hide-old-nav');
   const oldHeader = Array.from(document.body.children).find(el => el.tagName === 'HEADER' && !el.classList.contains('mvs-global-header'));
