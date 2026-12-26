@@ -189,3 +189,72 @@ body.mvs-welcome-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .mvs-welcome-enter,.mvs-welcome-form input{transition:none!important}
 }
+
+
+/* Final MVS welcome refinement: split masthead and softly blurred cosmic backdrop */
+#mvs-welcome-screen{
+  isolation:isolate;
+  overflow:hidden;
+  background:none;
+}
+#mvs-welcome-screen::before{
+  content:"";
+  position:absolute;
+  z-index:-2;
+  inset:-14px;
+  background:url("../images/universe-background.webp") center/cover no-repeat;
+  filter:blur(8px) brightness(.62) saturate(.82);
+  transform:scale(1.035);
+}
+#mvs-welcome-screen::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(20,19,42,.42),rgba(5,8,20,.72) 78%),
+    linear-gradient(135deg,rgba(7,10,24,.42),rgba(12,9,29,.5));
+  pointer-events:none;
+}
+.mvs-welcome-card{z-index:0}
+.mvs-welcome-brand h1{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(3px,.8vh,9px);
+  white-space:nowrap;
+  color:#fffdf5;
+  font-size:clamp(3.35rem,10.5vw,6.7rem);
+  line-height:.88;
+  letter-spacing:.045em;
+  text-shadow:0 4px 32px rgba(0,0,0,.82),0 0 38px rgba(232,222,255,.18);
+}
+.mvs-welcome-brand h1 span{
+  display:block;
+  margin:0;
+  color:#fffdf5;
+  font:800 .31em/1.35 Arial,sans-serif;
+  letter-spacing:.34em;
+  padding-left:.34em;
+  text-shadow:0 2px 22px rgba(0,0,0,.88);
+}
+.mvs-welcome-brand h2,
+.mvs-welcome-philosophy,
+.mvs-welcome-invitation,
+.mvs-welcome-name-label,
+.mvs-welcome-optional,
+.mvs-welcome-wish h2,
+.mvs-welcome-wish p{
+  color:#fffdf5!important;
+}
+.mvs-welcome-philosophy span{color:#fffdf5}
+.mvs-welcome-form input{color:#fffdf5}
+.mvs-welcome-form input::placeholder{color:rgba(255,253,245,.78)}
+@media(max-width:620px){
+  .mvs-welcome-brand h1{font-size:clamp(3rem,13vw,4.5rem)}
+  .mvs-welcome-brand h1 span{font-size:.29em;letter-spacing:.29em;padding-left:.29em}
+}
+@media(max-height:700px){
+  .mvs-welcome-brand h1{font-size:clamp(2.8rem,10vh,5rem)}
+}
