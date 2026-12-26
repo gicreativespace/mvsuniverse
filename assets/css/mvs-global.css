@@ -451,3 +451,14 @@ body.mvs-welcome-open.mvs-home-revealing main{
     radial-gradient(ellipse at 50% 42%,rgba(18,20,43,.12),rgba(5,8,20,.30) 82%),
     linear-gradient(135deg,rgba(7,10,24,.10),rgba(12,9,29,.16))!important;
 }
+
+/* PWA install control */
+.mvs-install[hidden]{display:none!important}
+.mvs-install{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;min-height:38px;padding:8px 15px;border:1px solid #d6c9e8;border-radius:999px;background:linear-gradient(120deg,#fff,#e5d9f8);color:#302542;font:600 .85rem/1.2 system-ui,sans-serif;box-shadow:0 3px 12px rgba(74,53,105,.12);cursor:pointer}
+.mvs-install:hover{filter:brightness(1.06)}
+:root[data-theme="dark"] .mvs-install{background:linear-gradient(120deg,#e9defb,#bda9e0);color:#241b35;border-color:#e2d4f5}
+.mvs-install-help{max-width:min(360px,90vw);border:1px solid var(--mvs-border,#d6c9e8);border-radius:22px;padding:24px;background:var(--mvs-surface-solid,#f8f5ff);color:var(--mvs-text,#302542)}
+.mvs-install-help::backdrop{background:rgba(10,12,28,.48)}
+.mvs-install-help h2{font-size:1.25rem;margin:0 0 12px}
+.mvs-install-help button{padding:8px 20px;border:0;border-radius:999px;background:#e5d9f8;color:#302542}
+@media(max-width:620px){.mvs-install{padding:8px;min-width:36px;min-height:36px}.mvs-install span{display:none}}
