@@ -336,6 +336,7 @@
       document.body.classList.add('mvs-welcome-open');
       const form = welcome.querySelector('[data-welcome-form]');
       const nameInput = welcome.querySelector('#mvs-welcome-name');
+      const wishSection = welcome.querySelector('[data-welcome-wish]');
       const wishTitle = welcome.querySelector('[data-wish-title]');
       const wishMessage = welcome.querySelector('[data-wish-message]');
       let visitorName = '';
@@ -372,6 +373,8 @@
         if (entryStarted || welcome.classList.contains('is-wishing')) return;
         visitorName = (nameInput?.value || '').trim().slice(0, 60);
         renderWish();
+        // Reveal the wish section explicitly; CSS intentionally respects the hidden attribute.
+        if (wishSection) wishSection.hidden = false;
         welcome.classList.add('is-wishing');
         // Give visitors three seconds to read the wish before the orbit begins.
         window.setTimeout(beginEntry, 3000);
