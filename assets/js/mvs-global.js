@@ -104,7 +104,7 @@
     stage = 'menu';
     if (!welcomed) {
       if (currentSpace) {
-        bubble(text('మీరు ప్రస్తుతం ', 'You are currently exploring ') + currentSpace.te + text(' లో ఉన్నారు. ఇది పంచభూతాల్లో ', '. Its Panchabhuta element is ') + currentSpace.elementTe + text(' తత్వాన్ని ప్రతిబింబిస్తుంది. ఈ Space గురించి తెలుసుకోవాలా, లేక మరో ప్రపంచాన్ని అన్వేషించాలా?', '. Would you like to explore this Space or discover another one?'));
+        bubble(text('మీరు ప్రస్తుతం ', 'You are currently exploring ') + currentSpace.te + text(' లో ఉన్నారు. ఇది పంచభూతాల్లో ', '. Its Panchabhuta element is ') + (lang === 'te' ? currentSpace.elementTe : currentSpace.elementEn) + text(' తత్వాన్ని ప్రతిబింబిస్తుంది. ఈ Space గురించి తెలుసుకోవాలా, లేక మరో ప్రపంచాన్ని అన్వేషించాలా?', '. Would you like to explore this Space or discover another one?'));
       } else {
         bubble(text('చాలా సంతోషం', 'Lovely') + (visitor.name ? ' ' + visitor.name : '') + text('! రండి, మీకు ఏ విషయంలో సహాయం కావాలి?', '! How may I help you today?'));
       }
