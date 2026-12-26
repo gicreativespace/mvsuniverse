@@ -17,3 +17,15 @@
 @media(max-width:900px){.mvs-global-header{flex-wrap:wrap;gap:10px}.mvs-menu-button{display:inline-flex}.mvs-nav{display:none;order:3;width:100%;margin:0;padding:10px 0 5px;flex-direction:column;align-items:stretch;gap:4px}.mvs-nav.open{display:flex}.mvs-nav>a,.mvs-dropdown>button{padding:9px 4px;text-align:left}.mvs-dropdown-menu{position:static;box-shadow:none;margin:4px 0 6px}.mvs-header-actions{margin-left:auto}}
 @media(max-width:600px){.mvs-global-header{padding:10px 13px}.mvs-brand strong{font-size:1.25rem}.mvs-chat-overlay{padding:0;align-items:stretch}.mvs-chat-window{width:100%;height:100dvh;max-height:100dvh;border-radius:0}.mvs-godarodu-launch{right:14px;bottom:14px}.mvs-footer-grid{grid-template-columns:1fr 1fr;gap:18px 12px}.mvs-footer-grid>section:first-child{grid-column:1/-1}.mvs-global-footer{padding:28px 17px 18px}.mvs-chat-intro{margin:24px 14px}.mvs-footer-bottom{font-size:.73rem}}
 @media(prefers-reduced-motion:reduce){.mvs-global-header *,.mvs-godarodu-launch,.mvs-chat-window{transition:none!important}}
+
+/* Keep the original page artwork and content while replacing its old navigation/footer chrome. */
+.mvs-hide-old-nav .mvs-original-header .brand,
+.mvs-hide-old-nav .mvs-original-header .logo,
+.mvs-hide-old-nav .mvs-original-header .mark,
+.mvs-hide-old-nav .mvs-original-header .navlinks,
+.mvs-hide-old-nav .mvs-original-header .links,
+.mvs-hide-old-nav .mvs-original-header .language,
+.mvs-hide-old-nav .mvs-original-header .lang,
+.mvs-hide-old-nav .mvs-original-header #languageToggle,
+.mvs-hide-old-nav .mvs-original-header #langToggle{display:none!important}
+.mvs-hide-old-nav>footer:not(.mvs-global-footer){display:none!important}
