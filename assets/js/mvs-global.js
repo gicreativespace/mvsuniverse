@@ -1,55 +1,299 @@
-(function(){
-const script=document.currentScript;
-const root=new URL('../',script.src);
-const url=p=>new URL(p,root).href;
-const path=p=>new URL(p,root).pathname;
-const langKey='mvs-universe-language';
-let lang=localStorage.getItem(langKey)==='en'?'en':'te';
-let visitor={name:'',address:''},stage='closed',welcomed=false;
-const spaces=[
-{id:'writings',te:'GI Writings Space',en:'GI Writings Space',descTe:'భావాలు, కవిత్వం, కథలు మరియు ఆలోచనల ప్రపంచం.',descEn:'A world of emotions, poetry, stories and ideas.',href:'worlds/gi-writings/index.html'},
-{id:'devotional',te:'GI Devotional Space',en:'GI Devotional Space',descTe:'ఆధ్యాత్మికత, భక్తి, సంప్రదాయాలు మరియు సంస్కృతి.',descEn:'Spirituality, devotion, traditions and culture.',href:'worlds/gi-devotional/index.html'},
-{id:'education',te:'GI Education Space',en:'GI Education Space',descTe:'విద్య, జ్ఞానం, నైపుణ్యాలు మరియు అన్వేషణ.',descEn:'Education, knowledge, skills and discovery.',href:'worlds/gi-education/index.html'},
-{id:'digital',te:'GI Digital Space',en:'GI Digital Space',descTe:'సాంకేతికత, డిజిటల్ ఆలోచనలు మరియు సృజనాత్మక పరిష్కారాలు.',descEn:'Technology, digital ideas and creative solutions.',href:'worlds/gi-digital/index.html'},
-{id:'creative',te:'GI Creative Space',en:'GI Creative Space',descTe:'ఊహాశక్తి, కొత్త ఆవిష్కరణలు మరియు అవకాశాలు.',descEn:'Imagination, new ideas and limitless possibilities.',href:'worlds/gi-space/index.html'}
-];
-const text=(te,en)=>lang==='te'?te:en;
-const header=document.createElement('header');header.className='mvs-global-header';
-header.innerHTML=`<a class="mvs-brand" href="${url('index.html')}" aria-label="MVS Universe home"><strong>MVS</strong><span>UNIVERSE</span></a><nav class="mvs-nav" id="mvs-nav" aria-label="Main navigation"><a href="${url('index.html')}" data-mvs="universe">${text('విశ్వం','Universe')}</a><a href="${url('index.html')}#meetho-maa-maata" data-mvs="words">${text('మీతో మా మాట','A Word with You')}</a><div class="mvs-dropdown" id="mvs-dropdown"><button type="button" aria-expanded="false">${text('మా ప్రపంచాలు','Our Spaces')} ▾</button><div class="mvs-dropdown-menu">${spaces.map(s=>`<a href="${url(s.href)}">${s.te}</a>`).join('')}</div></div><a href="${url('pages/about.html')}">${text('మా గురించి','About Us')}</a><a href="${url('pages/contact.html')}">${text('సంప్రదించండి','Contact')}</a></nav><div class="mvs-header-actions"><button class="mvs-language" id="mvs-language" type="button">${lang==='te'?'English':'తెలుగు'}</button><button class="mvs-menu-button" id="mvs-menu" type="button" aria-expanded="false" aria-label="Open navigation">☰</button></div>`;
-document.body.insertBefore(header,document.body.firstChild);
-document.body.classList.add('mvs-hide-old-nav');
-const oldHeader=document.querySelector('body>header:not(.mvs-global-header)');
-if(oldHeader){oldHeader.classList.add('mvs-original-header');if(!oldHeader.querySelector('.hero'))oldHeader.hidden=true;}
-const footer=document.createElement('footer');footer.className='mvs-global-footer';
-footer.innerHTML=`<div class="mvs-footer-grid"><section><h3>MVS UNIVERSE</h3><p>${text('మనం · విశ్వం · సూక్ష్మం','Humanity · Universe · Microcosm')}</p><p>${text('ప్రతి ఆలోచన ఒక ఆరంభం. ప్రతి అన్వేషణ ఒక కొత్త ప్రయాణం.','Every idea is a beginning. Every exploration is a new journey.')}</p></section><section><h4>${text('మా ఐదు స్పేస్‌లు','Our Five Spaces')}</h4><div class="mvs-footer-links">${spaces.map(s=>`<a href="${url(s.href)}">${s.te}</a>`).join('')}</div></section><section><h4>${text('త్వరిత లింకులు','Quick Links')}</h4><div class="mvs-footer-links"><a href="${url('index.html')}">${text('విశ్వం','Universe')}</a><a href="${url('pages/about.html')}">${text('మా గురించి','About Us')}</a><a href="${url('pages/contact.html')}">${text('సంప్రదించండి','Contact')}</a><a href="${url('index.html')}#meetho-maa-maata">${text('మీతో మా మాట','A Word with You')}</a></div></section></div><div class="mvs-footer-bottom"><span>© ${new Date().getFullYear()} MVS UNIVERSE</span><span>A work by Godavari Creative Space</span></div>`;
-document.body.appendChild(footer);
-const launcher=document.createElement('button');launcher.className='mvs-godarodu-launch';launcher.type='button';launcher.innerHTML='<span class="mvs-godarodu-avatar">గో</span><span>గోదారోడు</span>';launcher.setAttribute('aria-label','Open Godarodu chat');document.body.appendChild(launcher);
-const overlay=document.createElement('div');overlay.className='mvs-chat-overlay';overlay.hidden=true;overlay.innerHTML=`<section class="mvs-chat-window" role="dialog" aria-modal="true" aria-label="Godarodu chat"><header class="mvs-chat-head"><span class="mvs-godarodu-avatar">గో</span><div class="mvs-chat-head-copy"><strong>గోదారోడు</strong><small>${text('గోదావరి ఒడ్డు నుంచి మీకు స్వాగతం','Greetings from the banks of the Godavari')}</small></div><button type="button" data-chat-restart title="Restart">↻</button><button type="button" data-chat-minimize aria-label="Minimize chat">—</button><button type="button" data-chat-close aria-label="Close chat">×</button></header><div class="mvs-chat-messages" id="mvs-chat-messages" aria-live="polite"></div><div class="mvs-chat-choices" id="mvs-chat-choices"></div><form class="mvs-chat-form" id="mvs-chat-form"><input id="mvs-chat-input" autocomplete="off" maxlength="160" placeholder="మీ సందేశం..." aria-label="Your message"><button type="submit" aria-label="Send">➤</button></form></section>`;document.body.appendChild(overlay);
-const messages=overlay.querySelector('#mvs-chat-messages'),choices=overlay.querySelector('#mvs-chat-choices'),input=overlay.querySelector('#mvs-chat-input');
-function bubble(value,who='bot',html=false){const d=document.createElement('div');d.className='mvs-chat-bubble '+who;if(html)d.innerHTML=value;else d.textContent=value;messages.appendChild(d);messages.scrollTop=messages.scrollHeight}
-function replies(items,fn){choices.innerHTML='';items.forEach(item=>{const b=document.createElement('button');b.type='button';b.className='mvs-chat-choice';b.textContent=item.label;b.onclick=()=>{choices.innerHTML='';bubble(item.label,'user');fn(item.value)};choices.appendChild(b)})}
-function menu(){stage='menu';if(!welcomed){bubble(text('చాలా సంతోషం','That is lovely')+(visitor.name?' '+visitor.name:'')+(visitor.address?' '+visitor.address:'')+text('! రండి, మీకు ఏ విషయంలో సహాయం కావాలి?','! How may I help you today?'));welcomed=true;}const items=[['about','మా గురించి చెప్పండి','Tell me about MVS Universe'],['writings','GI Writings గురించి చెప్పండి','Tell me about GI Writings'],['devotional','GI Devotional గురించి చెప్పండి','Tell me about GI Devotional'],['digital','GI Digital సేవలు ఏమిటి?','What does GI Digital offer?'],['education','GI Education గురించి చెప్పండి','Tell me about GI Education'],['creative','GI Creative Space అంటే ఏమిటి?','What is GI Creative Space?'],['contact','సంప్రదించడం ఎలా?','How can I get in touch?']];replies(items.map(x=>({value:x[0],label:text(x[1],x[2])})),answer)}
-function answer(id){const data={
-about:{te:'MVS Universe అనేది రచన, ఆధ్యాత్మికత, విద్య, డిజిటల్ ఆలోచనలు, సృజనాత్మకత — ఈ ఐదు విభిన్న ప్రయాణాలను ఒకే వేదికపై కలిపే ఆలోచనా ప్రపంచం. మనిషి, విశ్వం, సూక్ష్మం మధ్య ఉన్న అనుబంధాన్ని అన్వేషించే ప్రయత్నం.',en:'MVS Universe brings five journeys together: writing, devotion, education, digital ideas and creativity. It is a space to explore the connections between humanity, the universe and the microcosm.',href:'index.html'},
-writings:{te:spaces[0].descTe+' కవితలు, కథలు, జ్ఞాపకాలు, అనుభవాలు, మనసులో మిగిలే మాటలకు ఇక్కడ చోటుంది.',en:spaces[0].descEn+' Discover poems, stories, memories and reflections that stay with you.',href:spaces[0].href},
-devotional:{te:spaces[1].descTe+' పవిత్ర స్థలాలు, సంప్రదాయాలు, ఆధ్యాత్మిక కథలు, సాంస్కృతిక వారసత్వాన్ని తెలుసుకునే ప్రయాణం.',en:spaces[1].descEn+' Explore sacred places, traditions, spiritual stories and cultural heritage.',href:spaces[1].href},
-digital:{te:spaces[3].descTe+' వెబ్‌సైట్లు, డిజిటల్ ప్రచారం, కంటెంట్, అప్లికేషన్లు మరియు సాంకేతిక పరిష్కారాల పనులను ఇక్కడ చూడవచ్చు.',en:spaces[3].descEn+' Explore websites, digital campaigns, content, applications and technology-led solutions.',href:spaces[3].href},
-education:{te:spaces[2].descTe+' నేర్చుకోవడం, జ్ఞానాన్ని పంచుకోవడం, నైపుణ్యాలను పెంపొందించుకోవడం ఈ Space లక్ష్యం.',en:spaces[2].descEn+' A space for learning, sharing knowledge and developing skills.',href:spaces[2].href},
-creative:{te:spaces[4].descTe+' కొత్త ఆలోచనలు, ప్రయోగాలు, అభిరుచులు, సృజనాత్మక అనుభవాలకు ఇది వేదిక.',en:spaces[4].descEn+' A place for new ideas, experiments, interests and creative experiences.',href:spaces[4].href},
-contact:{te:'MVS Universe గురించి మీ అభిప్రాయం లేదా సందేశాన్ని పంపాలనుకుంటే Contact పేజీని సందర్శించండి. అక్కడ అందుబాటులో ఉన్న సంప్రదింపు మార్గాలను చూడవచ్చు.',en:'To share feedback or send a message about MVS Universe, visit the Contact page for the available contact options.',href:'pages/contact.html'}};
-const d=data[id];bubble(d[lang]+'<br><br><a href="'+url(d.href)+'">'+text('మరింత తెలుసుకోవడానికి ఇక్కడికి వెళ్లండి →','Explore this page →')+'</a>', 'bot',true);setTimeout(()=>{bubble(text('మరేదైనా తెలుసుకోవాలనుకుంటున్నారా?','Would you like to explore anything else?'));menu()},500)}
-function start(){messages.innerHTML='';choices.innerHTML='';visitor={name:'',address:''};welcomed=false;stage='name';bubble(text('నమస్కారం! నేను గోదారోడు. గోదావరి ఒడ్డు నుంచి మీకు స్వాగతం!','Namaskaram! I am Godarodu. Greetings from the banks of the Godavari!'));bubble(text('రండి, మీ పేరు చెప్పండి. (ఇష్టమైతే మాత్రమే)','Welcome! May I know your name? (Optional)'));replies([{label:text('పేరు చెప్పాలి','I will share my name'),value:'share'},{label:text('పేరు చెప్పకుండా కొనసాగించాలి','Continue without sharing my name'),value:'skip'}],v=>{if(v==='skip'){salutation()}else{stage='name-input';input.focus()}})}
-function salutation(){stage='address';bubble(text('మిమ్మల్ని ఎలా సంబోధించాలి?','How would you like me to address you?'));replies([{label:text('అన్నయ్య అని పిలవండి','Call me Anna / Brother'),value:'అన్నయ్య'},{label:text('అక్క అని పిలవండి','Call me Akka / Sister'),value:'అక్క'},{label:text('గారు అని పిలవండి','Please use a respectful formal address'),value:'గారు'},{label:text('పేరు మాత్రమే పిలవండి','Use my name'),value:'name'}],v=>{visitor.address=v==='name'?'':v;menu()})}
-function handle(val){val=val.trim();if(!val)return;bubble(val,'user');input.value='';if(stage==='name-input'){visitor.name=val.slice(0,60);bubble(text('అలాగేనండి ','Thank you, ')+visitor.name+text(' గారు.','.'));salutation();return}if(stage==='menu'){const s=val.toLowerCase();const found=spaces.find(x=>s.includes(x.id)||s.includes(x.te.toLowerCase()));if(s.includes('about')||s.includes('మా గురించి'))answer('about');else if(s.includes('contact')||s.includes('సంప్రద'))answer('contact');else if(found)answer(found.id);else{bubble(text('క్రింద ఇచ్చిన ఎంపికల్లో ఒకటి ఎంచుకోండి లేదా మీ ప్రశ్నను కొంచెం వివరంగా చెప్పండి.','Please choose an option below or describe what you would like to know.'));menu()}return}bubble(text('ధన్యవాదాలు! ముందుగా ఈ ఎంపికల్లో ఒకటి ఎంచుకుందాం.','Thank you! Please choose one of these options to get started.'));menu()}
-function open(){overlay.hidden=false;if(stage==='closed')start();input.focus()}
-function close(){overlay.hidden=true}
-function minimize(){overlay.hidden=true;}
-launcher.addEventListener('click',open);overlay.querySelector('[data-chat-close]').addEventListener('click',close);overlay.querySelector('[data-chat-restart]').addEventListener('click',start);overlay.querySelector('[data-chat-minimize]').addEventListener('click',minimize);overlay.addEventListener('click',e=>{if(e.target===overlay)close()});overlay.querySelector('#mvs-chat-form').addEventListener('submit',e=>{e.preventDefault();handle(input.value)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close()});
-function applyLanguage(){document.documentElement.lang=lang;document.getElementById('mvs-language').textContent=lang==='te'?'English':'తెలుగు';input.placeholder=text('మీ సందేశం...','Type your message...');overlay.querySelector('.mvs-chat-head-copy strong').textContent=text('గోదారోడు','Godarodu');launcher.querySelector('span:last-child').textContent=text('గోదారోడు','Godarodu');overlay.querySelector('.mvs-chat-head-copy small').textContent=text('గోదావరి ఒడ్డు నుంచి మీకు స్వాగతం','Greetings from the banks of the Godavari');header.querySelector('[data-mvs="universe"]').textContent=text('విశ్వం','Universe');header.querySelector('[data-mvs="words"]').textContent=text('మీతో మా మాట','A Word with You');header.querySelectorAll('.mvs-nav>a')[2].textContent=text('మా గురించి','About Us');header.querySelectorAll('.mvs-nav>a')[3].textContent=text('సంప్రదించండి','Contact');header.querySelector('.mvs-dropdown>button').textContent=text('మా ప్రపంచాలు','Our Spaces')+' ▾';header.querySelectorAll('.mvs-dropdown-menu a').forEach((a,i)=>a.textContent=spaces[i].te);footer.querySelectorAll('h4')[0].textContent=text('మా ఐదు స్పేస్‌లు','Our Five Spaces');footer.querySelectorAll('h4')[1].textContent=text('త్వరిత లింకులు','Quick Links');footer.querySelectorAll('.mvs-footer-links a')[5].textContent=text('విశ్వం','Universe');footer.querySelectorAll('.mvs-footer-links a')[6].textContent=text('మా గురించి','About Us');footer.querySelectorAll('.mvs-footer-links a')[7].textContent=text('సంప్రదించండి','Contact');footer.querySelectorAll('.mvs-footer-links a')[8].textContent=text('మీతో మా మాట','A Word with You');document.querySelectorAll('[data-te][data-en]').forEach(el=>el.textContent=el.getAttribute('data-'+lang));const searchBox=document.getElementById('search');if(searchBox){searchBox.placeholder=text('క్లయింట్లు, ప్రత్యేకతలు లేదా సేవలను వెతకండి…','Search clients, specialties or services…');searchBox.setAttribute('aria-label',text('పోర్ట్‌ఫోలియోలో వెతకండి','Search portfolio'));}window.dispatchEvent(new CustomEvent('mvs-language-change',{detail:{language:lang}}));}document.getElementById('mvs-language').addEventListener('click',()=>{lang=lang==='te'?'en':'te';localStorage.setItem(langKey,lang);applyLanguage()});applyLanguage();
-document.getElementById('mvs-menu').addEventListener('click',()=>{const nav=document.getElementById('mvs-nav'),open=nav.classList.toggle('open');document.getElementById('mvs-menu').setAttribute('aria-expanded',String(open));document.getElementById('mvs-menu').textContent=open?'×':'☰'});
-document.querySelector('#mvs-dropdown>button').addEventListener('click',()=>{const d=document.getElementById('mvs-dropdown');d.classList.toggle('open');d.querySelector('button').setAttribute('aria-expanded',String(d.classList.contains('open')))});
-document.querySelectorAll('.mvs-nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('mvs-nav').classList.remove('open')));
-const intro=document.getElementById('meetho-maa-maata');if(intro){const b=intro.querySelector('[data-open-godarodu]');b?.addEventListener('click',open)}
-if(location.hash==='#meetho-maa-maata'){setTimeout(()=>document.getElementById('meetho-maa-maata')?.scrollIntoView(),250)}
+(function () {
+  'use strict';
+  const script = document.currentScript;
+  const root = new URL('../', script.src);
+  const url = p => new URL(p, root).href;
+  const langKey = 'mvs-universe-language';
+  let lang = 'te';
+  try { lang = localStorage.getItem(langKey) === 'en' ? 'en' : 'te'; } catch (_) {}
+  const text = (te, en) => lang === 'te' ? te : en;
+  const spaces = [
+    {id:'writings',slug:'gi-writings',te:'GI Writings Space',en:'GI Writings Space',descTe:'భావాలు, కవిత్వం, కథలు మరియు ఆలోచనల ప్రపంచం.',descEn:'A world of emotions, poetry, stories and ideas.',href:'worlds/gi-writings/index.html',image:'gi-writings-space.webp',elementTe:'భూమి',elementEn:'Earth',symbol:'◉'},
+    {id:'devotional',slug:'gi-devotional',te:'GI Devotional Space',en:'GI Devotional Space',descTe:'ఆధ్యాత్మికత, భక్తి, సంప్రదాయాలు మరియు సంస్కృతి.',descEn:'Spirituality, devotion, traditions and culture.',href:'worlds/gi-devotional/index.html',image:'gi-devotional-space.webp',elementTe:'జలం',elementEn:'Water',symbol:'≈'},
+    {id:'education',slug:'gi-education',te:'GI Education Space',en:'GI Education Space',descTe:'విద్య, జ్ఞానం, నైపుణ్యాలు మరియు అన్వేషణ.',descEn:'Education, knowledge, skills and discovery.',href:'worlds/gi-education/index.html',image:'gi-education-space.webp',elementTe:'అగ్ని',elementEn:'Fire',symbol:'✦'},
+    {id:'digital',slug:'gi-digital',te:'GI Digital Space',en:'GI Digital Space',descTe:'సాంకేతికత, డిజిటల్ ఆలోచనలు మరియు సృజనాత్మక పరిష్కారాలు.',descEn:'Technology, digital ideas and creative solutions.',href:'worlds/gi-digital/index.html',image:'gi-digital-space.webp',elementTe:'వాయువు',elementEn:'Air',symbol:'〰'},
+    {id:'creative',slug:'gi-space',te:'GI Creative Space',en:'GI Creative Space',descTe:'ఊహాశక్తి, కొత్త ఆవిష్కరణలు మరియు అవకాశాలు.',descEn:'Imagination, new ideas and limitless possibilities.',href:'worlds/gi-space/index.html',image:'gi-creative-space.webp',elementTe:'ఆకాశం',elementEn:'Ether',symbol:'✧'}
+  ];
+  const currentSpace = spaces.find(s => location.pathname.toLowerCase().includes('/' + s.slug + '/')) || null;
+  let visitor = {name:'', address:''}, stage = 'closed', welcomed = false;
+
+  const header = document.createElement('header');
+  header.className = 'mvs-global-header';
+  header.innerHTML =
+    '<a class="mvs-brand" href="' + url('index.html') + '" aria-label="MVS Universe home"><strong>MVS</strong><span>UNIVERSE</span></a>' +
+    '<nav class="mvs-nav" id="mvs-nav" aria-label="Main navigation">' +
+      '<a href="' + url('index.html') + '" data-mvs="universe"></a>' +
+      '<a href="' + url('index.html') + '#meetho-maa-maata" data-mvs="words"></a>' +
+      '<div class="mvs-dropdown" id="mvs-dropdown"><button type="button" aria-expanded="false"></button><div class="mvs-dropdown-menu" aria-label="Our five spaces">' +
+        spaces.map(s => '<a class="mvs-space-menu-card" href="' + url(s.href) + '"><img src="' + url('assets/images/' + s.image) + '" alt="" loading="lazy"><span class="mvs-space-menu-copy"><strong>' + s.te + '</strong><small>' + s.elementTe + ' · ' + s.descTe + '</small></span></a>').join('') +
+      '</div></div>' +
+      '<a href="' + url('pages/about.html') + '" data-mvs="about"></a><a href="' + url('pages/contact.html') + '" data-mvs="contact"></a>' +
+    '</nav><div class="mvs-header-actions"><button class="mvs-language" id="mvs-language" type="button"></button><button class="mvs-menu-button" id="mvs-menu" type="button" aria-expanded="false" aria-label="Open navigation">☰</button></div>';
+  document.body.insertBefore(header, document.body.firstChild);
+  document.body.classList.add('mvs-hide-old-nav');
+  const oldHeader = Array.from(document.body.children).find(el => el.tagName === 'HEADER' && !el.classList.contains('mvs-global-header'));
+  if (oldHeader) {
+    oldHeader.classList.add('mvs-original-header');
+    if (!oldHeader.querySelector('.hero')) oldHeader.hidden = true;
+  }
+
+  const footer = document.createElement('footer');
+  footer.className = 'mvs-global-footer';
+  footer.innerHTML =
+    '<div class="mvs-footer-grid"><section><h3>MVS UNIVERSE</h3><p class="mvs-footer-tagline"></p><p class="mvs-footer-description"></p></section>' +
+    '<section><h4 class="mvs-footer-spaces-title"></h4><div class="mvs-footer-links mvs-footer-spaces">' +
+    spaces.map(s => '<a href="' + url(s.href) + '">' + s.te + '</a>').join('') +
+    '</div></section><section><h4 class="mvs-footer-quick-title"></h4><div class="mvs-footer-links">' +
+    '<a href="' + url('index.html') + '" data-footer="universe"></a><a href="' + url('pages/about.html') + '" data-footer="about"></a><a href="' + url('pages/contact.html') + '" data-footer="contact"></a><a href="' + url('index.html') + '#meetho-maa-maata" data-footer="words"></a>' +
+    '</div></section></div><div class="mvs-footer-bottom"><span>© ' + new Date().getFullYear() + ' MVS UNIVERSE</span><span>A work by Godavari Creative Space</span></div>';
+  document.body.appendChild(footer);
+
+  const launcher = document.createElement('button');
+  launcher.className = 'mvs-godarodu-launch';
+  launcher.type = 'button';
+  launcher.innerHTML = '<span class="mvs-godarodu-avatar">గో</span><span class="mvs-launch-label">గోదారోడు</span>';
+  launcher.setAttribute('aria-label', 'Open Godarodu chat');
+  document.body.appendChild(launcher);
+
+  const overlay = document.createElement('div');
+  overlay.className = 'mvs-chat-overlay';
+  overlay.hidden = true;
+  overlay.innerHTML =
+    '<section class="mvs-chat-window" role="dialog" aria-modal="true" aria-label="Godarodu chat">' +
+      '<header class="mvs-chat-head"><span class="mvs-godarodu-avatar">గో</span><div class="mvs-chat-head-copy"><strong>గోదారోడు</strong><small></small></div>' +
+      '<button type="button" data-chat-restart title="Restart" aria-label="Restart">↻</button><button type="button" data-chat-minimize aria-label="Minimize chat">—</button><button type="button" data-chat-close aria-label="Close chat">×</button></header>' +
+      '<div class="mvs-chat-messages" id="mvs-chat-messages" aria-live="polite"></div><div class="mvs-chat-choices" id="mvs-chat-choices"></div>' +
+      '<form class="mvs-chat-form" id="mvs-chat-form"><input id="mvs-chat-input" autocomplete="off" maxlength="160"><button type="submit" aria-label="Send">➤</button></form></section>';
+  document.body.appendChild(overlay);
+  const messages = overlay.querySelector('#mvs-chat-messages');
+  const choices = overlay.querySelector('#mvs-chat-choices');
+  const input = overlay.querySelector('#mvs-chat-input');
+
+  function bubble(value, who, html) {
+    const node = document.createElement('div');
+    node.className = 'mvs-chat-bubble ' + (who || 'bot');
+    if (html) node.innerHTML = value; else node.textContent = value;
+    messages.appendChild(node);
+    messages.scrollTop = messages.scrollHeight;
+  }
+  function replies(items, fn) {
+    choices.innerHTML = '';
+    items.forEach(item => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'mvs-chat-choice';
+      button.textContent = item.label;
+      button.addEventListener('click', () => {
+        choices.innerHTML = '';
+        bubble(item.label, 'user');
+        fn(item.value);
+      });
+      choices.appendChild(button);
+    });
+  }
+  const topics = [
+    ['about','మా గురించి చెప్పండి','Tell me about MVS Universe'],
+    ['writings','GI Writings గురించి చెప్పండి','Tell me about GI Writings'],
+    ['devotional','GI Devotional గురించి చెప్పండి','Tell me about GI Devotional'],
+    ['digital','GI Digital సేవలు ఏమిటి?','What does GI Digital offer?'],
+    ['education','GI Education గురించి చెప్పండి','Tell me about GI Education'],
+    ['creative','GI Creative Space అంటే ఏమిటి?','What is GI Creative Space?'],
+    ['contact','సంప్రదించడం ఎలా?','How can I get in touch?']
+  ];
+  function menu() {
+    stage = 'menu';
+    if (!welcomed) {
+      if (currentSpace) {
+        bubble(text('మీరు ప్రస్తుతం ', 'You are currently exploring ') + currentSpace.te + text(' లో ఉన్నారు. ఇది పంచభూతాల్లో ', '. Its Panchabhuta element is ') + currentSpace.elementTe + text(' తత్వాన్ని ప్రతిబింబిస్తుంది. ఈ Space గురించి తెలుసుకోవాలా, లేక మరో ప్రపంచాన్ని అన్వేషించాలా?', '. Would you like to explore this Space or discover another one?'));
+      } else {
+        bubble(text('చాలా సంతోషం', 'Lovely') + (visitor.name ? ' ' + visitor.name : '') + text('! రండి, మీకు ఏ విషయంలో సహాయం కావాలి?', '! How may I help you today?'));
+      }
+      welcomed = true;
+    }
+    const list = topics.slice();
+    if (currentSpace) list.unshift(['current', currentSpace.te + ' గురించి చెప్పండి', 'Tell me about ' + currentSpace.en]);
+    replies(list.map(x => ({value:x[0],label:text(x[1],x[2])})), answer);
+  }
+  const data = {
+    about:{te:'MVS Universe అనేది రచన, ఆధ్యాత్మికత, విద్య, డిజిటల్ ఆలోచనలు, సృజనాత్మకత — ఈ ఐదు విభిన్న ప్రయాణాలను ఒకే వేదికపై కలిపే ఆలోచనా ప్రపంచం.',en:'MVS Universe brings five journeys together: writing, devotion, education, digital ideas and creativity.',href:'index.html'},
+    writings:{te:spaces[0].descTe+' కవితలు, కథలు, జ్ఞాపకాలు, అనుభవాలు, మనసులో మిగిలే మాటలకు ఇక్కడ చోటుంది.',en:spaces[0].descEn+' Discover poems, stories, memories and reflections that stay with you.',href:spaces[0].href},
+    devotional:{te:spaces[1].descTe+' పవిత్ర స్థలాలు, సంప్రదాయాలు, ఆధ్యాత్మిక కథలు, సాంస్కృతిక వారసత్వాన్ని తెలుసుకునే ప్రయాణం.',en:spaces[1].descEn+' Explore sacred places, traditions, spiritual stories and cultural heritage.',href:spaces[1].href},
+    digital:{te:spaces[3].descTe+' వెబ్‌సైట్లు, డిజిటల్ ప్రచారం, కంటెంట్, అప్లికేషన్లు మరియు సాంకేతిక పరిష్కారాలను ఇక్కడ చూడవచ్చు.',en:spaces[3].descEn+' Explore websites, digital campaigns, content, applications and technology-led solutions.',href:spaces[3].href},
+    education:{te:spaces[2].descTe+' నేర్చుకోవడం, జ్ఞానాన్ని పంచుకోవడం, నైపుణ్యాలను పెంపొందించుకోవడం ఈ Space లక్ష్యం.',en:spaces[2].descEn+' A space for learning, sharing knowledge and developing skills.',href:spaces[2].href},
+    creative:{te:spaces[4].descTe+' కొత్త ఆలోచనలు, ప్రయోగాలు, అభిరుచులు, సృజనాత్మక అనుభవాలకు ఇది వేదిక.',en:spaces[4].descEn+' A place for new ideas, experiments, interests and creative experiences.',href:spaces[4].href},
+    contact:{te:'MVS Universe గురించి మీ అభిప్రాయం లేదా సందేశాన్ని పంపాలనుకుంటే Contact పేజీని సందర్శించండి.',en:'To share feedback or send a message about MVS Universe, visit the Contact page.',href:'pages/contact.html'}
+  };
+  function answer(id) {
+    if (id === 'current' && currentSpace) id = currentSpace.id;
+    const item = data[id];
+    if (!item) { menu(); return; }
+    const link = '<br><br><a href="' + url(item.href) + '">' + text('మరింత తెలుసుకోవడానికి ఇక్కడికి వెళ్లండి →','Explore this page →') + '</a>';
+    bubble((lang === 'te' ? item.te : item.en) + link, 'bot', true);
+    replies([
+      {value:'menu',label:text('ఇంకా విషయాలు చూడండి','Explore more topics')},
+      {value:'open',label:text('ఈ పేజీని తెరవండి','Open this page')}
+    ], value => {
+      if (value === 'menu') menu();
+      else location.href = url(item.href);
+    });
+  }
+  function start() {
+    messages.innerHTML = '';
+    choices.innerHTML = '';
+    visitor = {name:'',address:''};
+    welcomed = false;
+    stage = 'name';
+    bubble(text('నమస్కారం! నేను గోదారోడు. గోదావరి ఒడ్డు నుంచి మీకు స్వాగతం!','Namaskaram! I am Godarodu. Greetings from the banks of the Godavari!'));
+    bubble(text('రండి, మీ పేరు చెప్పండి. (ఇష్టమైతే మాత్రమే)','Welcome! May I know your name? (Optional)'));
+    replies([{label:text('పేరు చెప్పాలి','I will share my name'),value:'share'},{label:text('పేరు చెప్పకుండా కొనసాగించాలి','Continue without sharing my name'),value:'skip'}], value => {
+      if (value === 'skip') salutation();
+      else { stage = 'name-input'; input.focus(); }
+    });
+  }
+  function salutation() {
+    stage = 'address';
+    bubble(text('మిమ్మల్ని ఎలా సంబోధించాలి? (ఇష్టమైతే మాత్రమే)','How would you like me to address you? (Optional)'));
+    replies([
+      {label:text('అన్నయ్య అని పిలవండి','Use Anna'),value:'అన్నయ్య'},
+      {label:text('అక్క అని పిలవండి','Use Akka'),value:'అక్క'},
+      {label:text('గారు అని పిలవండి','Use a respectful formal address'),value:'గారు'},
+      {label:text('పేరు మాత్రమే పిలవండి','Use my name'),value:'name'},
+      {label:text('ఇది వద్దు, కొనసాగండి','Skip this'),value:'skip'}
+    ], value => { visitor.address = value === 'name' || value === 'skip' ? '' : value; menu(); });
+  }
+  function handle(value) {
+    value = value.trim();
+    if (!value) return;
+    bubble(value, 'user');
+    input.value = '';
+    if (stage === 'name-input') {
+      visitor.name = value.slice(0,60);
+      bubble(text('అలాగేనండి ','Thank you, ') + visitor.name + text(' గారు.','.'));
+      salutation();
+      return;
+    }
+    if (stage === 'menu') {
+      const lower = value.toLowerCase();
+      const found = spaces.find(s => lower.includes(s.id) || lower.includes(s.te.toLowerCase()));
+      if (lower.includes('about') || lower.includes('మా గురించి')) answer('about');
+      else if (lower.includes('contact') || lower.includes('సంప్రద')) answer('contact');
+      else if (found) answer(found.id);
+      else { bubble(text('క్రింద ఇచ్చిన ఎంపికల్లో ఒకటి ఎంచుకోండి.','Please choose one of the options below.')); menu(); }
+      return;
+    }
+    bubble(text('ధన్యవాదాలు! ముందుగా ఒక ఎంపిక ఎంచుకుందాం.','Thank you! Please choose an option to get started.'));
+    menu();
+  }
+  function open() {
+    overlay.hidden = false;
+    if (stage === 'closed') start();
+    input.focus();
+  }
+  function close() { overlay.hidden = true; }
+  launcher.addEventListener('click', open);
+  overlay.querySelector('[data-chat-close]').addEventListener('click', close);
+  overlay.querySelector('[data-chat-minimize]').addEventListener('click', close);
+  overlay.querySelector('[data-chat-restart]').addEventListener('click', start);
+  overlay.addEventListener('click', event => { if (event.target === overlay) close(); });
+  overlay.querySelector('#mvs-chat-form').addEventListener('submit', event => { event.preventDefault(); handle(input.value); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !overlay.hidden) close(); });
+
+  function applyLanguage() {
+    document.documentElement.lang = lang;
+    document.getElementById('mvs-language').textContent = lang === 'te' ? 'English' : 'తెలుగు';
+    document.getElementById('mvs-menu').setAttribute('aria-label', text('నావిగేషన్ తెరవండి','Open navigation'));
+    header.querySelector('[data-mvs="universe"]').textContent = text('విశ్వం','Universe');
+    header.querySelector('[data-mvs="words"]').textContent = text('మీతో మా మాట','A Word with You');
+    header.querySelector('[data-mvs="about"]').textContent = text('మా గురించి','About Us');
+    header.querySelector('[data-mvs="contact"]').textContent = text('సంప్రదించండి','Contact');
+    header.querySelector('.mvs-dropdown>button').textContent = text('మా ప్రపంచాలు','Our Spaces') + ' ▾';
+    header.querySelectorAll('.mvs-space-menu-card').forEach((a,i) => {
+      const s = spaces[i];
+      a.querySelector('strong').textContent = s.te;
+      a.querySelector('small').textContent = (lang === 'te' ? s.elementTe : s.elementEn) + ' · ' + (lang === 'te' ? s.descTe : s.descEn);
+    });
+    footer.querySelector('.mvs-footer-tagline').textContent = text('మనం · విశ్వం · సూక్ష్మం','Humanity · Universe · Microcosm');
+    footer.querySelector('.mvs-footer-description').textContent = text('ప్రతి ఆలోచన ఒక ఆరంభం. ప్రతి అన్వేషణ ఒక కొత్త ప్రయాణం.','Every idea is a beginning. Every exploration is a new journey.');
+    footer.querySelector('.mvs-footer-spaces-title').textContent = text('మా ఐదు స్పేస్‌లు','Our Five Spaces');
+    footer.querySelector('.mvs-footer-quick-title').textContent = text('త్వరిత లింకులు','Quick Links');
+    footer.querySelectorAll('.mvs-footer-spaces a').forEach((a,i) => a.textContent = spaces[i].te);
+    footer.querySelector('[data-footer="universe"]').textContent = text('విశ్వం','Universe');
+    footer.querySelector('[data-footer="about"]').textContent = text('మా గురించి','About Us');
+    footer.querySelector('[data-footer="contact"]').textContent = text('సంప్రదించండి','Contact');
+    footer.querySelector('[data-footer="words"]').textContent = text('మీతో మా మాట','A Word with You');
+    launcher.querySelector('.mvs-launch-label').textContent = text('గోదారోడు','Godarodu');
+    launcher.setAttribute('aria-label', text('గోదారోడు సంభాషణ తెరవండి','Open Godarodu chat'));
+    overlay.querySelector('.mvs-chat-head-copy strong').textContent = text('గోదారోడు','Godarodu');
+    overlay.querySelector('.mvs-chat-head-copy small').textContent = text('గోదావరి ఒడ్డు నుంచి మీకు స్వాగతం','Greetings from the banks of the Godavari');
+    input.placeholder = text('మీ సందేశం...','Type your message...');
+    input.setAttribute('aria-label', text('మీ సందేశం','Your message'));
+    document.querySelectorAll('[data-te][data-en]').forEach(el => {
+      const value = el.getAttribute('data-' + lang);
+      if (value !== null) el.innerHTML = value;
+    });
+    if (currentSpace) {
+      const note = document.querySelector('.mvs-element-note');
+      if (note) note.innerHTML = '<span aria-hidden="true">' + currentSpace.symbol + '</span> ' + text('పంచభూతం · ','Panchabhuta · ') + (lang === 'te' ? currentSpace.elementTe : currentSpace.elementEn);
+    }
+    const searchBox = document.getElementById('search');
+    if (searchBox) {
+      searchBox.placeholder = text('క్లయింట్లు, ప్రత్యేకతలు లేదా సేవలను వెతకండి…','Search clients, specialties or services…');
+      searchBox.setAttribute('aria-label', text('పోర్ట్‌ఫోలియోలో వెతకండి','Search portfolio'));
+    }
+    window.dispatchEvent(new CustomEvent('mvs-language-change', {detail:{language:lang}}));
+  }
+  document.getElementById('mvs-language').addEventListener('click', () => {
+    lang = lang === 'te' ? 'en' : 'te';
+    try { localStorage.setItem(langKey, lang); } catch (_) {}
+    applyLanguage();
+  });
+  document.getElementById('mvs-menu').addEventListener('click', () => {
+    const nav = document.getElementById('mvs-nav');
+    const isOpen = nav.classList.toggle('open');
+    document.getElementById('mvs-menu').setAttribute('aria-expanded', String(isOpen));
+    document.getElementById('mvs-menu').textContent = isOpen ? '×' : '☰';
+  });
+  const dropdown = document.getElementById('mvs-dropdown');
+  dropdown.querySelector('button').addEventListener('click', () => {
+    const isOpen = dropdown.classList.toggle('open');
+    dropdown.querySelector('button').setAttribute('aria-expanded', String(isOpen));
+  });
+  document.addEventListener('click', event => {
+    if (!dropdown.contains(event.target)) {
+      dropdown.classList.remove('open');
+      dropdown.querySelector('button').setAttribute('aria-expanded','false');
+    }
+  });
+  document.querySelectorAll('.mvs-nav a').forEach(a => a.addEventListener('click', () => document.getElementById('mvs-nav').classList.remove('open')));
+  if (currentSpace) {
+    const hero = document.querySelector('.hero');
+    if (hero) {
+      const note = document.createElement('div');
+      note.className = 'mvs-element-note mvs-element-' + currentSpace.id;
+      note.innerHTML = '<span aria-hidden="true">' + currentSpace.symbol + '</span> ' + text('పంచభూతం · ','Panchabhuta · ') + currentSpace.elementTe;
+      const label = hero.querySelector('.kicker,.eyebrow');
+      if (label) label.insertAdjacentElement('afterend', note); else hero.insertBefore(note, hero.firstChild);
+    }
+  }
+  const intro = document.getElementById('meetho-maa-maata');
+  if (intro) {
+    const button = intro.querySelector('[data-open-godarodu]');
+    if (button) button.addEventListener('click', open);
+  }
+  if (location.hash === '#meetho-maa-maata') {
+    setTimeout(() => document.getElementById('meetho-maa-maata')?.scrollIntoView(), 250);
+  }
+  applyLanguage();
+
+  const welcome = document.getElementById('mvs-welcome-screen');
+  if (welcome && !sessionStorage.getItem('mvs-universe-welcome-seen')) {
+    welcome.hidden = false;
+    const enter = welcome.querySelector('[data-enter-universe]');
+    const dismiss = () => {
+      welcome.hidden = true;
+      try { sessionStorage.setItem('mvs-universe-welcome-seen','1'); } catch (_) {}
+    };
+    enter?.addEventListener('click', dismiss);
+    welcome.querySelector('[data-skip-welcome]')?.addEventListener('click', dismiss);
+  }
 })();
