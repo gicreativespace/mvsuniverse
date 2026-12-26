@@ -354,30 +354,43 @@
               ? 'మీ ప్రయాణం ఆనందంగా, స్ఫూర్తిదాయకంగా సాగాలని కోరుకుంటున్నాం.'
               : 'May your journey be joyful and filled with inspiration.');
       };
+      const finishEntry = () => {
+        welcome.hidden = true;
+        document.body.classList.remove('mvs-welcome-open', 'mvs-home-revealing');
+        try { localStorage.setItem(seenKey, '1'); }
+        catch (_) { try { sessionStorage.setItem(seenKey, '1'); } catch (_) {} }
+        welcome.classList.remove('is-wishing', 'is-message-fading', 'is-orbiting', 'is-home-revealing');
+      };
       const beginEntry = () => {
         if (entryStarted) return;
         entryStarted = true;
-        welcome.classList.add('is-entering');
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const finish = () => {
-          welcome.hidden = true;
-          document.body.classList.remove('mvs-welcome-open');
-          try { localStorage.setItem(seenKey, '1'); }
-          catch (_) { try { sessionStorage.setItem(seenKey, '1'); } catch (_) {} }
-          welcome.classList.remove('is-entering', 'is-wishing');
-        };
-        window.setTimeout(finish, reducedMotion ? 80 : 1900);
+        if (reducedMotion) {
+          finishEntry();
+          return;
+        }
+        // Sequential journey: wish -> fade -> orbit -> reveal home. No effects overlap.
+        welcome.classList.add('is-message-fading');
+        window.setTimeout(() => {
+          welcome.classList.remove('is-wishing', 'is-message-fading');
+          welcome.classList.add('is-orbiting');
+          window.setTimeout(() => {
+            welcome.classList.remove('is-orbiting');
+            welcome.classList.add('is-home-revealing');
+            document.body.classList.add('mvs-home-revealing');
+            window.setTimeout(finishEntry, 500);
+          }, 1200);
+        }, 500);
       };
       form?.addEventListener('submit', event => {
         event.preventDefault();
         if (entryStarted || welcome.classList.contains('is-wishing')) return;
         visitorName = (nameInput?.value || '').trim().slice(0, 60);
         renderWish();
-        // Reveal the wish section explicitly; CSS intentionally respects the hidden attribute.
         if (wishSection) wishSection.hidden = false;
         welcome.classList.add('is-wishing');
-        // Give visitors three seconds to read the wish before the orbit begins.
-        window.setTimeout(beginEntry, 3000);
+        // Keep the welcome message alone on screen before its fade-out begins.
+        window.setTimeout(beginEntry, 1500);
       });
       window.addEventListener('mvs-language-change', renderWish);
       const placeholder = () => {
