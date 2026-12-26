@@ -462,3 +462,9 @@ body.mvs-welcome-open.mvs-home-revealing main{
 .mvs-install-help h2{font-size:1.25rem;margin:0 0 12px}
 .mvs-install-help button{padding:8px 20px;border:0;border-radius:999px;background:#e5d9f8;color:#302542}
 @media(max-width:620px){.mvs-install{padding:8px;min-width:36px;min-height:36px}.mvs-install span{display:none}}
+
+/* Shared approved MVS artwork: header and install action */
+.mvs-brand{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.mvs-brand-logo{display:block;width:56px;height:56px;object-fit:contain}
+.mvs-install-logo{display:block;width:24px;height:24px;object-fit:contain;flex-shrink:0}
+@media(max-width:600px){.mvs-brand-logo{width:44px;height:44px}}
