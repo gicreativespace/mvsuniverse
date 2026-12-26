@@ -74,22 +74,27 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 </head><body>
 <section id="mvs-welcome-screen" hidden aria-label="MVS Universe welcome">
   <div class="mvs-welcome-card">
-    <div class="mvs-welcome-brand">
-      <h1>MVS UNIVERSE</h1>
-      <h2 data-te="మనం · విశ్వం · సూక్ష్మం" data-en="Humanity · Universe · Microcosm">మనం · విశ్వం · సూక్ష్మం</h2>
+    <div class="mvs-welcome-intro" data-welcome-intro>
+      <div class="mvs-welcome-brand">
+        <h1>MVS UNIVERSE</h1>
+        <h2 data-te="మనం · విశ్వం · సూక్ష్మం" data-en="Humanity · Universe · Microcosm">మనం · విశ్వం · సూక్ష్మం</h2>
+      </div>
+      <p class="mvs-welcome-philosophy">
+        <span data-te="ప్రతి మనిషి ఒక ప్రపంచం." data-en="Every person is a world.">ప్రతి మనిషి ఒక ప్రపంచం.</span>
+        <span data-te="ప్రతి ఆలోచన ఒక ఆరంభం." data-en="Every idea is a beginning.">ప్రతి ఆలోచన ఒక ఆరంభం.</span>
+        <span data-te="ప్రతి అన్వేషణ ఒక కొత్త ప్రయాణం." data-en="Every exploration is a new journey.">ప్రతి అన్వేషణ ఒక కొత్త ప్రయాణం.</span>
+      </p>
+      <h2 class="mvs-welcome-invitation" data-te="మన విశ్వంలోకి మీకు స్వాగతం!" data-en="Welcome to our Universe!">మన విశ్వంలోకి మీకు స్వాగతం!</h2>
+      <form class="mvs-welcome-form" data-welcome-form>
+        <label class="mvs-welcome-name-label" for="mvs-welcome-name" data-te="మీ పేరు" data-en="Your name">మీ పేరు</label>
+        <input id="mvs-welcome-name" name="visitorName" type="text" maxlength="60" autocomplete="given-name" placeholder="మీ పేరు నమోదు చేయండి" data-placeholder-te="మీ పేరు నమోదు చేయండి" data-placeholder-en="Enter your name">
+        <button class="mvs-welcome-enter" type="submit" data-te="ప్రవేశించండి →" data-en="Continue →">ప్రవేశించండి →</button>
+        <p class="mvs-welcome-optional" data-te="పేరు చెప్పకుండా కూడా నేరుగా ప్రవేశించవచ్చు." data-en="You can continue without sharing your name.">పేరు చెప్పకుండా కూడా నేరుగా ప్రవేశించవచ్చు.</p>
+      </form>
     </div>
-    <p class="mvs-welcome-philosophy" data-te="ప్రతి మనిషి ఒక ప్రపంచం. ప్రతి ఆలోచన ఒక ఆరంభం. ప్రతి అన్వేషణ ఒక కొత్త ప్రయాణం." data-en="Every person is a world. Every idea is a beginning. Every exploration is a new journey.">ప్రతి మనిషి ఒక ప్రపంచం. ప్రతి ఆలోచన ఒక ఆరంభం. ప్రతి అన్వేషణ ఒక కొత్త ప్రయాణం.</p>
-    <h2 class="mvs-welcome-invitation" data-te="మన విశ్వంలోకి మీకు స్వాగతం!" data-en="Welcome to our Universe!">మన విశ్వంలోకి మీకు స్వాగతం!</h2>
-    <form class="mvs-welcome-form" data-welcome-form>
-      <label class="mvs-welcome-name-label" for="mvs-welcome-name" data-te="మీ పేరు" data-en="Your name">మీ పేరు</label>
-      <input id="mvs-welcome-name" name="visitorName" type="text" maxlength="60" autocomplete="given-name" placeholder="మీ పేరు నమోదు చేయండి" data-placeholder-te="మీ పేరు నమోదు చేయండి" data-placeholder-en="Enter your name">
-      <button class="mvs-welcome-enter" type="submit" data-te="ప్రవేశించండి →" data-en="Continue →">ప్రవేశించండి →</button>
-      <p class="mvs-welcome-optional" data-te="పేరు చెప్పకుండా కూడా నేరుగా ప్రవేశించవచ్చు." data-en="You can continue without sharing your name.">పేరు చెప్పకుండా కూడా నేరుగా ప్రవేశించవచ్చు.</p>
-    </form>
     <section class="mvs-welcome-wish" data-welcome-wish hidden aria-live="polite">
       <h2 data-wish-title></h2>
       <p data-wish-message></p>
-      <button class="mvs-welcome-enter" type="button" data-wish-enter data-te="విశ్వంలోకి ప్రవేశించండి →" data-en="Enter the Universe →">విశ్వంలోకి ప్రవేశించండి →</button>
     </section>
     <div class="mvs-orbit-stage" aria-hidden="true">
       <span class="mvs-orbit-ring mvs-orbit-ring-one"></span>
