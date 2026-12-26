@@ -387,3 +387,6 @@ body.mvs-welcome-open.mvs-home-revealing main{
   #mvs-welcome-screen.is-orbiting .mvs-orbit-stage,
   #mvs-welcome-screen.is-home-revealing{animation:none!important}
 }
+
+/* Keep the orbit centred in the full viewport, not constrained by the welcome card */
+#mvs-welcome-screen.is-orbiting .mvs-orbit-stage{position:fixed;inset:0;z-index:2001}
