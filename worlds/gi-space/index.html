@@ -18,6 +18,7 @@
 <link rel="manifest" href="../../site.webmanifest">
 <meta property="og:image" content="https://gicreativespace.github.io/mvsuniverse/assets/logo/mvs-universe-logo.webp">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/css/mvs-global.css">
 </head>
 <body><div class="stars"></div><div class="glow"></div><div class="glow two"></div>
 <header class="topbar"><div class="wrap nav"><a class="brand" href="#top"><span class="brandmark">GI</span><span>GI Creative Space<small>A division of GI Creative Space</small></span></a><nav class="navlinks"><a href="#top" data-te="హోమ్" data-en="Home">హోమ్</a><a href="#explore" data-te="అన్వేషించండి" data-en="Explore">అన్వేషించండి</a><a href="#ideas" data-te="ఆలోచనలు" data-en="Ideas">ఆలోచనలు</a><a href="#visions" data-te="విజన్స్" data-en="Visions">విజన్స్</a><a href="#contact" data-te="సంప్రదించండి" data-en="Contact">సంప్రదించండి</a></nav><button class="lang" id="langToggle" type="button">తెలుగు | EN</button></div></header>
@@ -37,4 +38,5 @@
 <footer class="footer"><div class="wrap"><div class="footerrow"><div><div class="footbrand">GI Creative Space</div><div data-te="Godavari Roots. Ippanapadu Soul." data-en="Godavari Roots. Ippanapadu Soul.">Godavari Roots. Ippanapadu Soul.</div><small data-te="GI Creative Space — ఒక విభాగం, అపరిమితమైన అవకాశాలు." data-en="GI Creative Space — one division, endless possibilities.">GI Creative Space — ఒక విభాగం, అపరిమితమైన అవకాశాలు.</small></div><div class="footlinks"><a href="#top" data-te="హోమ్" data-en="Home">హోమ్</a><a href="#explore" data-te="అన్వేషించండి" data-en="Explore">అన్వేషించండి</a><a href="#ideas" data-te="ఆలోచనలు" data-en="Ideas">ఆలోచనలు</a><a href="#contact" data-te="సంప్రదించండి" data-en="Contact">సంప్రదించండి</a></div></div><div class="copyright">© <span id="year"></span> GI Creative Space · <span data-te="ఊహించండి • ఆడండి • సృష్టించండి" data-en="Imagine • Play • Create">ఊహించండి • ఆడండి • సృష్టించండి</span></div></div></footer>
 <script>
 let english=false;const toggle=document.getElementById('langToggle');function setLang(){document.querySelectorAll('[data-te][data-en]').forEach(el=>{el.innerHTML=english?el.getAttribute('data-en'):el.getAttribute('data-te')});document.documentElement.lang=english?'en':'te';toggle.textContent=english?'EN | తెలుగు':'తెలుగు | EN'}toggle.addEventListener('click',()=>{english=!english;setLang()});document.getElementById('year').textContent=new Date().getFullYear();
-</script></body></html>
+</script><script src="../../assets/js/mvs-global.js"></script>
+</body></html>
