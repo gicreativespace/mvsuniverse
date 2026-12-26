@@ -390,3 +390,17 @@ body.mvs-welcome-open.mvs-home-revealing main{
 
 /* Keep the orbit centred in the full viewport, not constrained by the welcome card */
 #mvs-welcome-screen.is-orbiting .mvs-orbit-stage{position:fixed;inset:0;z-index:2001}
+
+
+/* Dark mode refinement: retain visible, softly illuminated cosmic detail */
+:root[data-theme="dark"] #mvs-welcome-screen::before{
+  filter:blur(6px) brightness(.86) saturate(1.02)!important;
+}
+:root[data-theme="dark"] #mvs-welcome-screen::after{
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(18,20,43,.20),rgba(5,8,20,.43) 82%),
+    linear-gradient(135deg,rgba(7,10,24,.18),rgba(12,9,29,.24))!important;
+}
+:root[data-theme="dark"] body{
+  background-image:linear-gradient(rgba(7,10,22,.72),rgba(8,12,25,.79)),url("../images/universe-background.webp")!important;
+}
