@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   const script = document.currentScript;
-  const root = new URL('../', script.src);
+  const root = new URL('../../', script.src);
   const url = p => new URL(p, root).href;
   const langKey = 'mvs-universe-language';
   let lang = 'te';
@@ -272,7 +272,10 @@
       note.className = 'mvs-element-note mvs-element-' + currentSpace.id;
       note.innerHTML = '<span aria-hidden="true">' + currentSpace.symbol + '</span> ' + text('పంచభూతం · ','Panchabhuta · ') + currentSpace.elementTe;
       const label = hero.querySelector('.kicker,.eyebrow');
-      if (label) label.insertAdjacentElement('afterend', note); else hero.insertBefore(note, hero.firstChild);
+      if (label) {
+        label.textContent = currentSpace.te.toUpperCase() + ' • ' + currentSpace.elementEn.toUpperCase();
+        label.insertAdjacentElement('afterend', note);
+      } else hero.insertBefore(note, hero.firstChild);
     }
   }
   const intro = document.getElementById('meetho-maa-maata');
@@ -286,7 +289,9 @@
   applyLanguage();
 
   const welcome = document.getElementById('mvs-welcome-screen');
-  if (welcome && !sessionStorage.getItem('mvs-universe-welcome-seen')) {
+  let welcomeSeen = false;
+  try { welcomeSeen = sessionStorage.getItem('mvs-universe-welcome-seen') === '1'; } catch (_) {}
+  if (welcome && !welcomeSeen) {
     welcome.hidden = false;
     const enter = welcome.querySelector('[data-enter-universe]');
     const dismiss = () => {
