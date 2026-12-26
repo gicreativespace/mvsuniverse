@@ -3,6 +3,38 @@
   const script = document.currentScript;
   const root = new URL('../../', script.src);
   const url = p => new URL(p, root).href;
+  const themeKey = 'mvs-universe-theme';
+  const systemTheme = () => window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  let savedTheme = '';
+  try { savedTheme = localStorage.getItem(themeKey) || ''; } catch (_) {}
+  let theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : systemTheme();
+  document.documentElement.setAttribute('data-theme', theme);
+  function refreshThemeButtons() {
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      const next = theme === 'dark' ? 'light' : 'dark';
+      button.innerHTML = next === 'light' ? '<span aria-hidden="true">☼</span><span>Light</span>' : '<span aria-hidden="true">☾</span><span>Dark</span>';
+      button.setAttribute('aria-label', next === 'light' ? 'Switch to light mode' : 'Switch to dark mode');
+      button.setAttribute('title', next === 'light' ? 'Switch to light mode' : 'Switch to dark mode');
+      button.setAttribute('aria-pressed', String(theme === 'dark'));
+    });
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#090d1b' : '#f7f6f2');
+  }
+  function setTheme(next, persist) {
+    theme = next === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', theme);
+    if (persist) {
+      try { localStorage.setItem(themeKey, theme); } catch (_) {}
+    }
+    refreshThemeButtons();
+    window.dispatchEvent(new CustomEvent('mvs-theme-change', {detail:{theme}}));
+  }
+  const themeMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  if (themeMedia && themeMedia.addEventListener) themeMedia.addEventListener('change', () => {
+    let manual = '';
+    try { manual = localStorage.getItem(themeKey) || ''; } catch (_) {}
+    if (manual !== 'light' && manual !== 'dark') setTheme(systemTheme(), false);
+  });
   const langKey = 'mvs-universe-language';
   let lang = 'te';
   try { lang = localStorage.getItem(langKey) === 'en' ? 'en' : 'te'; } catch (_) {}
@@ -28,7 +60,7 @@
         spaces.map(s => '<a class="mvs-space-menu-card" href="' + url(s.href) + '"><img src="' + url('assets/images/' + s.image) + '" alt="" loading="lazy"><span class="mvs-space-menu-copy"><strong>' + s.te + '</strong><small>' + s.elementTe + ' · ' + s.descTe + '</small></span></a>').join('') +
       '</div></div>' +
       '<a href="' + url('pages/about.html') + '" data-mvs="about"></a><a href="' + url('pages/contact.html') + '" data-mvs="contact"></a>' +
-    '</nav><div class="mvs-header-actions"><button class="mvs-language" id="mvs-language" type="button"></button><button class="mvs-menu-button" id="mvs-menu" type="button" aria-expanded="false" aria-label="Open navigation">☰</button></div>';
+    '</nav><div class="mvs-header-actions"><button class="mvs-theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme"></button><button class="mvs-language" id="mvs-language" type="button"></button><button class="mvs-menu-button" id="mvs-menu" type="button" aria-expanded="false" aria-label="Open navigation">☰</button></div>';
   document.body.insertBefore(header, document.body.firstChild);
   document.body.classList.add('mvs-hide-old-nav');
   const oldHeader = Array.from(document.body.children).find(el => el.tagName === 'HEADER' && !el.classList.contains('mvs-global-header'));
@@ -242,6 +274,10 @@
     }
     window.dispatchEvent(new CustomEvent('mvs-language-change', {detail:{language:lang}}));
   }
+  header.querySelector('[data-theme-toggle]').addEventListener('click', () => setTheme(theme === 'dark' ? 'light' : 'dark', true));
+  const welcomeThemeButton = document.querySelector('#mvs-welcome-screen [data-theme-toggle]');
+  if (welcomeThemeButton) welcomeThemeButton.addEventListener('click', () => setTheme(theme === 'dark' ? 'light' : 'dark', true));
+  refreshThemeButtons();
   document.getElementById('mvs-language').addEventListener('click', () => {
     lang = lang === 'te' ? 'en' : 'te';
     try { localStorage.setItem(langKey, lang); } catch (_) {}
