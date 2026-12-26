@@ -9,10 +9,10 @@
   "theme_color": "#f5f0ff",
   "icons": [
     {
-      "src": "assets/logo/mvs-universe-logo.webp",
-      "sizes": "1024x1024",
-      "type": "image/webp",
-      "purpose": "any maskable"
+      "src": "assets/logo/favicon.ico",
+      "sizes": "112x104",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
