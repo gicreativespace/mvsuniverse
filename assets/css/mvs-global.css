@@ -40,7 +40,7 @@ body.mvs-welcome-open{overflow:hidden}
 .mvs-welcome-optional{margin:10px 0 0!important;color:#766b82!important;font-size:.82rem}
 .mvs-welcome-wish h2{margin:0 0 10px;color:#46355f;font-size:clamp(1.2rem,3vw,1.65rem)}
 .mvs-welcome-wish p{margin:0 auto 18px;color:#5e536b;line-height:1.9}
-.mvs-orbit-stage{position:absolute;inset:0;z-index:-1;display:none;place-items:center;pointer-events:none;opacity:0}
+.mvs-orbit-stage{position:absolute;inset:0;z-index:2;display:none;place-items:center;pointer-events:none;opacity:0}.mvs-welcome-card>*:not(.mvs-orbit-stage){position:relative;z-index:1}
 .mvs-orbit-ring{position:absolute;width:180px;height:70px;border:1px solid rgba(150,121,185,.55);border-radius:50%;transform:rotate(-25deg)}
 .mvs-orbit-ring-two{width:245px;height:96px;transform:rotate(35deg)}
 .mvs-orbit-ring-three{width:310px;height:122px;transform:rotate(-58deg)}
