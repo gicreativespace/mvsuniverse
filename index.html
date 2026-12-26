@@ -72,7 +72,34 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 <meta property="og:image" content="https://gicreativespace.github.io/mvsuniverse/assets/logo/mvs-universe-logo.webp">
 <meta name="twitter:card" content="summary_large_image">
 </head><body>
-<section id="mvs-welcome-screen" hidden aria-label="MVS Universe welcome"><div class="mvs-welcome-card"><div class="mvs-welcome-mark">MVS<span>UNIVERSE</span></div><h2 data-te="మా విశ్వంలోకి స్వాగతం!" data-en="Welcome to our Universe!">మా విశ్వంలోకి స్వాగతం!</h2><p data-te="మనం · విశ్వం · సూక్ష్మం — ఐదు సృజనాత్మక ప్రయాణాలు కలిసే ఒకే విశ్వం. మీకు నచ్చిన ప్రపంచంలోకి అడుగుపెట్టండి." data-en="Humanity · Universe · Microcosm — one universe of five creative journeys. Step into the space that speaks to you.">మనం · విశ్వం · సూక్ష్మం — ఐదు సృజనాత్మక ప్రయాణాలు కలిసే ఒకే విశ్వం. మీకు నచ్చిన ప్రపంచంలోకి అడుగుపెట్టండి.</p><div class="mvs-welcome-actions"><button class="mvs-welcome-enter" type="button" data-enter-universe data-te="విశ్వంలోకి ప్రవేశించండి →" data-en="Enter the Universe →">విశ్వంలోకి ప్రవేశించండి →</button><button type="button" data-skip-welcome data-te="తర్వాత చూద్దాం" data-en="Maybe later">తర్వాత చూద్దాం</button></div></div></section>
+<section id="mvs-welcome-screen" hidden aria-label="MVS Universe welcome">
+  <div class="mvs-welcome-card">
+    <div class="mvs-welcome-brand">
+      <h1>MVS UNIVERSE</h1>
+      <h2 data-te="మనం · విశ్వం · సూక్ష్మం" data-en="Humanity · Universe · Microcosm">మనం · విశ్వం · సూక్ష్మం</h2>
+    </div>
+    <p class="mvs-welcome-philosophy" data-te="ప్రతి మనిషి ఒక ప్రపంచం. ప్రతి ఆలోచన ఒక ఆరంభం. ప్రతి అన్వేషణ ఒక కొత్త ప్రయాణం." data-en="Every person is a world. Every idea is a beginning. Every exploration is a new journey.">ప్రతి మనిషి ఒక ప్రపంచం. ప్రతి ఆలోచన ఒక ఆరంభం. ప్రతి అన్వేషణ ఒక కొత్త ప్రయాణం.</p>
+    <h2 class="mvs-welcome-invitation" data-te="మన విశ్వంలోకి మీకు స్వాగతం!" data-en="Welcome to our Universe!">మన విశ్వంలోకి మీకు స్వాగతం!</h2>
+    <form class="mvs-welcome-form" data-welcome-form>
+      <label class="mvs-welcome-name-label" for="mvs-welcome-name" data-te="మీ పేరు" data-en="Your name">మీ పేరు</label>
+      <input id="mvs-welcome-name" name="visitorName" type="text" maxlength="60" autocomplete="given-name" placeholder="మీ పేరు నమోదు చేయండి" data-placeholder-te="మీ పేరు నమోదు చేయండి" data-placeholder-en="Enter your name">
+      <button class="mvs-welcome-enter" type="submit" data-te="ప్రవేశించండి →" data-en="Continue →">ప్రవేశించండి →</button>
+      <p class="mvs-welcome-optional" data-te="పేరు చెప్పకుండా కూడా నేరుగా ప్రవేశించవచ్చు." data-en="You can continue without sharing your name.">పేరు చెప్పకుండా కూడా నేరుగా ప్రవేశించవచ్చు.</p>
+    </form>
+    <section class="mvs-welcome-wish" data-welcome-wish hidden aria-live="polite">
+      <h2 data-wish-title></h2>
+      <p data-wish-message></p>
+      <button class="mvs-welcome-enter" type="button" data-wish-enter data-te="విశ్వంలోకి ప్రవేశించండి →" data-en="Enter the Universe →">విశ్వంలోకి ప్రవేశించండి →</button>
+    </section>
+    <div class="mvs-orbit-stage" aria-hidden="true">
+      <span class="mvs-orbit-ring mvs-orbit-ring-one"></span>
+      <span class="mvs-orbit-ring mvs-orbit-ring-two"></span>
+      <span class="mvs-orbit-ring mvs-orbit-ring-three"></span>
+      <i class="mvs-orbit-planet planet-one"></i><i class="mvs-orbit-planet planet-two"></i><i class="mvs-orbit-planet planet-three"></i><i class="mvs-orbit-planet planet-four"></i><i class="mvs-orbit-planet planet-five"></i>
+      <span class="mvs-orbit-core">MVS</span>
+    </div>
+  </div>
+</section>
 <!-- Shared MVS navigation is injected by mvs-global.js -->
 
 <main><section class="hero"><div class="orbit" aria-hidden="true"></div><h1 class="masthead"><span class="masthead-main">MVS</span><span class="masthead-sub">UNIVERSE</span></h1><h2>మనం · విశ్వం · సూక్ష్మం</h2>
