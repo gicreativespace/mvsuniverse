@@ -35,6 +35,23 @@
     try { manual = localStorage.getItem(themeKey) || ''; } catch (_) {}
     if (manual !== 'light' && manual !== 'dark') setTheme(systemTheme(), false);
   });
+  let installPrompt = null;
+  const appBase = new URL('../../', document.currentScript.src);
+  const installed = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register(new URL('sw.js', appBase).href, {scope: appBase.pathname}).catch(() => {}));
+  }
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    installPrompt = event;
+    const button = document.getElementById('mvs-install');
+    if (button && !installed()) button.hidden = false;
+  });
+  window.addEventListener('appinstalled', () => {
+    installPrompt = null;
+    const button = document.getElementById('mvs-install');
+    if (button) button.hidden = true;
+  });
   const langKey = 'mvs-universe-language';
   let lang = 'te';
   try { lang = localStorage.getItem(langKey) === 'en' ? 'en' : 'te'; } catch (_) {}
@@ -60,7 +77,7 @@
         spaces.map(s => '<a class="mvs-space-menu-card" href="' + url(s.href) + '"><img src="' + url('assets/images/' + s.image) + '" alt="" loading="lazy"><span class="mvs-space-menu-copy"><strong>' + s.te + '</strong><small>' + s.elementTe + ' · ' + s.descTe + '</small></span></a>').join('') +
       '</div></div>' +
       '<a href="' + url('pages/about.html') + '" data-mvs="about"></a><a href="' + url('pages/contact.html') + '" data-mvs="contact"></a>' +
-    '</nav><div class="mvs-header-actions"><button class="mvs-theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme"></button><button class="mvs-language" id="mvs-language" type="button"></button><button class="mvs-menu-button" id="mvs-menu" type="button" aria-expanded="false" aria-label="Open navigation">☰</button></div>';
+    '</nav><div class="mvs-header-actions"><button class="mvs-install" id="mvs-install" type="button" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Install App</span></button><button class="mvs-theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme"></button><button class="mvs-language" id="mvs-language" type="button"></button><button class="mvs-menu-button" id="mvs-menu" type="button" aria-expanded="false" aria-label="Open navigation">☰</button></div>';
   document.body.insertBefore(header, document.body.firstChild);
   document.body.classList.add('mvs-hide-old-nav');
   const oldHeader = Array.from(document.body.children).find(el => el.tagName === 'HEADER' && !el.classList.contains('mvs-global-header'));
@@ -273,6 +290,29 @@
       searchBox.setAttribute('aria-label', text('పోర్ట్‌ఫోలియోలో వెతకండి','Search portfolio'));
     }
     window.dispatchEvent(new CustomEvent('mvs-language-change', {detail:{language:lang}}));
+  }
+  const installButton = header.querySelector('#mvs-install');
+  const appleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (installButton) {
+    installButton.setAttribute('aria-label','Install MVS Universe');
+    installButton.hidden = installed() || (!installPrompt && !appleMobile);
+    installButton.addEventListener('click', async () => {
+      if (installPrompt) {
+        const prompt = installPrompt;
+        installPrompt = null;
+        try { await prompt.prompt(); await prompt.userChoice; } catch (_) {}
+        installButton.hidden = true;
+      } else if (appleMobile && !installed()) {
+        const dialog = document.createElement('dialog');
+        dialog.className = 'mvs-install-help';
+        dialog.innerHTML = '<h2>Install MVS UNIVERSE</h2><p></p><button type="button">OK</button>';
+        dialog.querySelector('p').textContent = lang === 'te' ? 'Safariలో Share నొక్కి, Add to Home Screen ఎంచుకోండి.' : 'In Safari, tap Share, then Add to Home Screen.';
+        dialog.querySelector('button').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('close', () => dialog.remove(), {once:true});
+        document.body.appendChild(dialog);
+        dialog.showModal();
+      }
+    });
   }
   header.querySelector('[data-theme-toggle]').addEventListener('click', () => setTheme(theme === 'dark' ? 'light' : 'dark', true));
   const welcomeThemeButton = document.querySelector('#mvs-welcome-screen [data-theme-toggle]');
