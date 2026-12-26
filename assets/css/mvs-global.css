@@ -468,3 +468,10 @@ body.mvs-welcome-open.mvs-home-revealing main{
 .mvs-brand-logo{display:block;width:56px;height:56px;object-fit:contain}
 .mvs-install-logo{display:block;width:24px;height:24px;object-fit:contain;flex-shrink:0}
 @media(max-width:600px){.mvs-brand-logo{width:44px;height:44px}}
+
+/* Premium install action: keep the label visible on compact screens */
+.mvs-install{gap:7px;padding:9px 15px;background:linear-gradient(135deg,#39264f,#594476);color:#fff;border:1px solid #695185;box-shadow:0 3px 12px rgba(54,35,79,.18);font-weight:650}
+.mvs-install-icon{flex-shrink:0}
+.mvs-install span{display:inline}
+:root[data-theme="dark"] .mvs-install{background:#342849;color:#f4eaff;border-color:#9e83c5}
+@media(max-width:620px){.mvs-global-header .mvs-header-actions{gap:6px}.mvs-install{padding:8px 10px;min-height:36px;font-size:.75rem;gap:5px}.mvs-install-icon{width:15px;height:15px}.mvs-brand-logo{width:40px;height:40px}}
