@@ -288,7 +288,7 @@
   }
   applyLanguage();
 
-  // First-visit welcome: optional name, personalized wish, then the cosmic-orbit entry.
+  // First-visit welcome: optional name, a full-screen wish, then automatic cosmic-orbit entry.
   const welcome = document.getElementById('mvs-welcome-screen');
   if (welcome) {
     const seenKey = 'mvs-universe-welcome-completed';
@@ -300,11 +300,10 @@
       document.body.classList.add('mvs-welcome-open');
       const form = welcome.querySelector('[data-welcome-form]');
       const nameInput = welcome.querySelector('#mvs-welcome-name');
-      const wish = welcome.querySelector('[data-welcome-wish]');
       const wishTitle = welcome.querySelector('[data-wish-title]');
       const wishMessage = welcome.querySelector('[data-wish-message]');
-      const wishEnter = welcome.querySelector('[data-wish-enter]');
       let visitorName = '';
+      let entryStarted = false;
       const renderWish = () => {
         const isTelugu = lang === 'te';
         wishTitle.textContent = visitorName
@@ -318,26 +317,30 @@
               ? 'మీ ప్రయాణం ఆనందంగా, స్ఫూర్తిదాయకంగా సాగాలని కోరుకుంటున్నాం.'
               : 'May your journey be joyful and filled with inspiration.');
       };
-      form?.addEventListener('submit', event => {
-        event.preventDefault();
-        visitorName = (nameInput?.value || '').trim().slice(0, 60);
-        form.hidden = true;
-        wish.hidden = false;
-        renderWish();
-      });
-      window.addEventListener('mvs-language-change', renderWish);
-      wishEnter?.addEventListener('click', () => {
-        if (welcome.classList.contains('is-entering')) return;
+      const beginEntry = () => {
+        if (entryStarted) return;
+        entryStarted = true;
         welcome.classList.add('is-entering');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const finish = () => {
           welcome.hidden = true;
           document.body.classList.remove('mvs-welcome-open');
           try { localStorage.setItem(seenKey, '1'); }
           catch (_) { try { sessionStorage.setItem(seenKey, '1'); } catch (_) {} }
-          welcome.classList.remove('is-entering');
+          welcome.classList.remove('is-entering', 'is-wishing');
         };
-        window.setTimeout(finish, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1900);
+        window.setTimeout(finish, reducedMotion ? 80 : 1900);
+      };
+      form?.addEventListener('submit', event => {
+        event.preventDefault();
+        if (entryStarted || welcome.classList.contains('is-wishing')) return;
+        visitorName = (nameInput?.value || '').trim().slice(0, 60);
+        renderWish();
+        welcome.classList.add('is-wishing');
+        // Give visitors three seconds to read the wish before the orbit begins.
+        window.setTimeout(beginEntry, 3000);
       });
+      window.addEventListener('mvs-language-change', renderWish);
       const placeholder = () => {
         if (!nameInput) return;
         nameInput.placeholder = lang === 'te' ? nameInput.dataset.placeholderTe : nameInput.dataset.placeholderEn;
