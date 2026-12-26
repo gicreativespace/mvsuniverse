@@ -1,6 +1,6 @@
-const CACHE = 'mvs-universe-shell-v1';
+const CACHE = 'mvs-universe-shell-v2';
 const ROOT = new URL('./', self.location.href);
-const files = ['./','index.html','home.html','site.webmanifest','assets/css/mvs-global.css','assets/js/mvs-global.js','assets/images/universe-background.webp','assets/logo/mvs-universe-logo.webp','assets/logo/favicon.ico','assets/logo/apple-touch-icon.png'];
+const files = ['./','index.html','home.html','site.webmanifest','assets/css/mvs-global.css','assets/js/mvs-global.js','assets/images/universe-background.webp','assets/logo/favicon.ico'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => Promise.all(files.map(path => cache.add(new URL(path, ROOT).href).catch(() => {})))).then(() => self.skipWaiting()));
 });
