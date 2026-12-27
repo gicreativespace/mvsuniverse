@@ -87,7 +87,7 @@
             <animateMotion dur="6s" repeatCount="indefinite" path="M96 0 A96 32 0 1 1 -96 0 A96 32 0 1 1 96 0"/>
           </g>
         </g>
-      </svg><span class="mvs-cosmic-word">UNIVERSE</span></span>`;
+      </svg><span class="mvs-cosmic-word">UNIVERSE<span class="mvs-cosmic-tag" data-te="మనం · విశ్వం · సూక్ష్మం" data-en="Humanity · Universe · Microcosm">మనం · విశ్వం · సూక్ష్మం</span></span></span>`;
   }
 
   const header = document.createElement('header');
