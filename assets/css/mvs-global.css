@@ -519,3 +519,33 @@ body.mvs-welcome-open.mvs-home-revealing main{
  .mvs-welcome-brand h1 .mvs-cosmic-logo svg{width:clamp(95px,29vw,145px)}
  .mvs-welcome-brand h1 .mvs-cosmic-word{font-size:clamp(1.05rem,5.2vw,1.8rem);letter-spacing:.12em}
 }
+
+/* Premium cosmic header: brand + install, controls on the right */
+.mvs-global-header{gap:clamp(12px,2vw,28px);padding:8px clamp(14px,3.5vw,52px);align-items:center}
+.mvs-brand-group{display:flex;align-items:center;gap:clamp(10px,1.4vw,22px);flex-shrink:0}
+.mvs-global-header .mvs-cosmic-logo{gap:9px}
+.mvs-global-header .mvs-cosmic-logo svg{width:clamp(68px,6vw,88px)}
+.mvs-global-header .mvs-cosmic-word{font:700 clamp(.9rem,1.4vw,1.2rem)/1.15 Arial,sans-serif;letter-spacing:.15em}
+.mvs-global-header .mvs-install,.mvs-global-header .mvs-install:hover{background:linear-gradient(135deg,#ffe6a0,#eab94e);color:#30203d;border:1px solid #e8bc60;box-shadow:0 3px 14px rgba(217,166,64,.22)}
+.mvs-global-header .mvs-install[hidden]{display:none!important}
+.mvs-global-header .mvs-theme-toggle,.mvs-global-header .mvs-language,.mvs-global-header .mvs-menu-button{min-width:40px;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;color:var(--mvs-text)}
+.mvs-global-header .mvs-theme-toggle svg,.mvs-global-header .mvs-language svg,.mvs-global-header .mvs-menu-button svg{display:block}
+.mvs-global-header .mvs-header-actions{margin-left:auto;gap:8px}
+.mvs-global-header .mvs-menu-button{display:none}
+.mvs-global-header .mvs-install span{display:inline}
+@media(max-width:900px){
+ .mvs-global-header .mvs-menu-button{display:inline-flex}
+ .mvs-global-header{gap:8px}
+}
+@media(max-width:620px){
+ .mvs-global-header{padding:7px 10px}
+ .mvs-brand-group{gap:7px}
+ .mvs-global-header .mvs-cosmic-logo{gap:3px}
+ .mvs-global-header .mvs-cosmic-logo svg{width:clamp(40px,11vw,56px)}
+ .mvs-global-header .mvs-cosmic-word{font-size:clamp(.58rem,2.3vw,.8rem);letter-spacing:.08em}
+ .mvs-global-header .mvs-install{padding:6px 9px;min-height:32px;font-size:.7rem;gap:4px}
+ .mvs-global-header .mvs-header-actions{gap:5px}
+ .mvs-global-header .mvs-theme-toggle,.mvs-global-header .mvs-language,.mvs-global-header .mvs-menu-button{width:32px;min-width:32px;height:34px;min-height:34px}
+ .mvs-global-header .mvs-header-actions svg{width:18px;height:18px}
+}
+@media(max-width:360px){.mvs-global-header .mvs-install{padding:5px 6px;font-size:.65rem}.mvs-brand-group{gap:4px}.mvs-global-header .mvs-header-actions{gap:3px}}
