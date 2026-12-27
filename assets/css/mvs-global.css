@@ -732,3 +732,8 @@ body.mvs-welcome-open.mvs-home-revealing main{
 .mvs-profile-panel p{font-size:.8rem;color:var(--mvs-muted)}
 .mvs-profile-panel button{border:1px solid var(--mvs-border);border-radius:999px;padding:10px 14px;margin:4px 6px 4px 0;background:var(--mvs-surface);color:var(--mvs-text);cursor:pointer}
 .mvs-chat-window [hidden]{display:none!important}
+
+/* Godarodu launcher: respect reduced-motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  .mvs-godarodu-spark { display: none; }
+}
