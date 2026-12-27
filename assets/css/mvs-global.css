@@ -475,3 +475,10 @@ body.mvs-welcome-open.mvs-home-revealing main{
 .mvs-install span{display:inline}
 :root[data-theme="dark"] .mvs-install{background:#342849;color:#f4eaff;border-color:#9e83c5}
 @media(max-width:620px){.mvs-global-header .mvs-header-actions{gap:6px}.mvs-install{padding:8px 10px;min-height:36px;font-size:.75rem;gap:5px}.mvs-install-icon{width:15px;height:15px}.mvs-brand-logo{width:40px;height:40px}}
+
+/* Header wordmark: high-contrast dark theme */
+.mvs-brand-dark{display:none}
+:root[data-theme="dark"] .mvs-global-header .mvs-brand-logo{display:none}
+:root[data-theme="dark"] .mvs-global-header .mvs-brand-dark{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;color:#fff!important;gap:3px;text-shadow:0 0 14px rgba(190,172,255,.35)}
+:root[data-theme="dark"] .mvs-global-header .mvs-brand-dark strong{font:900 clamp(1.45rem,3vw,1.85rem)/1 Georgia,serif;letter-spacing:.07em;color:#fff!important}
+:root[data-theme="dark"] .mvs-global-header .mvs-brand-dark span{font:700 .53rem/1.2 Arial,sans-serif;letter-spacing:.22em;color:#eee8ff!important;margin:0}
