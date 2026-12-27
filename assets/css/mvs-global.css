@@ -573,3 +573,13 @@ body.mvs-welcome-open.mvs-home-revealing main{
  .mvs-global-header .mvs-install span{display:none}
  .mvs-global-header .mvs-theme-toggle,.mvs-global-header .mvs-language,.mvs-global-header .mvs-menu-button{width:30px;min-width:30px;height:32px;min-height:32px}
 }
+
+/* Larger cosmic identity, with compact responsive header */
+.mvs-global-header .mvs-cosmic-logo svg{width:clamp(84px,7.5vw,112px)}
+.mvs-global-header .mvs-cosmic-word{font-size:clamp(1.15rem,1.9vw,1.65rem)}
+.mvs-global-header .mvs-cosmic-tag{font-size:clamp(.7rem,1.05vw,.95rem)}
+@media(max-width:620px){
+ .mvs-global-header .mvs-cosmic-logo svg{width:clamp(55px,15vw,76px)}
+ .mvs-global-header .mvs-cosmic-word{font-size:clamp(.85rem,3.6vw,1.15rem)}
+ .mvs-global-header .mvs-cosmic-tag{font-size:clamp(.56rem,2.45vw,.76rem)}
+}
