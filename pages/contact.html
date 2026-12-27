@@ -81,7 +81,7 @@ html[data-theme="light"] .contact-hero{--sky:#c9d8f2;--mid:#f8fbff;--edge:#f0f4f
 <script>
 document.getElementById('contact-share').addEventListener('click', async function(){
  const url=new URL('../index.html',location.href).href;
- const message='🌌 MVS UNIVERSE\n\nమనం · విశ్వం · సూక్ష్మం\n\nఐదు స్పేస్‌లు… ఒకే విశ్వం!\n\n✦ GI.Writings Space\n✦ GI.Devotional Space\n✦ GI.Education Space\n✦ GI.Digital Space\n✦ GI.Creative Space\n\nమా అంతరంగపు అంతరిక్షాలను అన్వేషించండి.';
+ const message="🌌 MVS UNIVERSE\n\nమనం · విశ్వం · సూక్ష్మం\n\nఆలోచనల నుంచి అక్షరాల వరకు…\n\nభక్తి నుంచి విజ్ఞానం వరకు…\n\nడిజిటల్ నుంచి సృజనాత్మకత వరకు…\n\nఐదు ప్రత్యేక స్పేస్లను… ఒకే విశ్వం!\n\nమా MVS UNIVERSEను అన్వేషించండి.";
  const fullMessage=message+'\n\n🔗 '+url;
  try{
   if(navigator.share){await navigator.share({title:'MVS UNIVERSE',text:message,url});return;}
