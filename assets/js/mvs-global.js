@@ -146,7 +146,7 @@
   overlay.hidden = true;
   overlay.innerHTML =
     '<section class="mvs-chat-window" role="dialog" aria-modal="true" aria-label="Godarodu chat">' +
-      '<header class="mvs-chat-head"><span class="mvs-godarodu-avatar">గో</span><div class="mvs-chat-head-copy"><strong>గోదారోడు</strong><small></small></div>' +
+      '<header class="mvs-chat-head"><span class="mvs-godarodu-avatar">గో</span><div class="mvs-chat-head-copy"><strong>గోదారోడు</strong><span class="mvs-flow-signature" aria-hidden="true"><svg viewBox="0 0 180 26" focusable="false"><defs><linearGradient id="mvs-flow-gold"><stop stop-color="#caa158" stop-opacity="0"/><stop offset=".3" stop-color="#f3d18a"/><stop offset=".7" stop-color="#e4b665"/><stop offset="1" stop-color="#caa158" stop-opacity="0"/></linearGradient></defs><path class="mvs-flow-gold" d="M2 10 Q23 0 45 10 T89 10 T133 10 T178 10" fill="none" stroke="url(#mvs-flow-gold)" stroke-width="2.2"/><path class="mvs-flow-purple" d="M12 18 Q32 8 52 18 T92 18 T132 18 T172 18" fill="none" stroke="#a786e1" stroke-width="1.6"/><circle class="mvs-flow-light" cx="0" cy="0" r="2.5" fill="#fff0be"/></svg></span><small></small></div>' +
       '<button type="button" data-chat-restart title="Restart" aria-label="Restart">↻</button><button type="button" data-chat-minimize aria-label="Minimize chat">—</button><button type="button" data-chat-close aria-label="Close chat">×</button></header>' +
       '<div class="mvs-chat-tabs"><button type="button" data-chat-profile></button><button type="button" data-chat-conversation></button></div><div class="mvs-chat-messages" id="mvs-chat-messages" aria-live="polite"></div><div class="mvs-chat-choices" id="mvs-chat-choices"></div>' +
       '<form class="mvs-chat-form" id="mvs-chat-form"><input id="mvs-chat-input" autocomplete="off" maxlength="160"><button type="submit" aria-label="Send">➤</button></form></section>';
@@ -280,12 +280,12 @@
   function genderStep() {
     stage = 'gender';
     bubble(text('మిమ్మల్ని మీరు ఎలా పరిచయం చేసుకోవాలనుకుంటున్నారండీ?', 'How would you like to identify?'));
-    replies([choice(text('పురుషుడు','Male'),'male'),choice(text('స్త్రీ','Female'),'female'),choice(text('ఇతరులు','Other'),'other'),choice(text('చెప్పదలచుకోలేదు','Prefer not to say'),'skip')], v => {visitor.gender=v; ageStep();});
+    replies([choice(text('పురుషుడు','Male'),'male'),choice(text('స్త్రీ','Female'),'female'),choice(text('ఇతరులు','Other'),'other'),choice(text('చెప్పదలచుకోలేదు','Prefer not to say'),'skip')], v => {visitor.gender=v; if(visitor._ageAfterGender){visitor._ageAfterGender=false;nameStep();} else ageStep();});
   }
   function ageStep() {
     stage = 'age';
     bubble(text('ధన్యవాదాలండీ! మీ వయో వర్గం ఎంచుకుంటారా?','Thank you! Would you like to share your age group?'));
-    replies(['0–5','6–12','13–17','18–25','26–35','36–45','46–59','60–74','75+'].map(v=>choice(v,v)).concat([choice(text('చెప్పదలచుకోలేదు','Prefer not to say'),'skip')]),v=>{visitor.age=v; nameStep();});
+    replies(['0–5','6–12','13–17','18–25','26–35','36–45','46–59','60–74','75+'].map(v=>choice(v,v)).concat([choice(text('చెప్పదలచుకోలేదు','Prefer not to say'),'skip')]),v=>{visitor.age=v; if(visitor._ageAfterGender){visitor._ageAfterGender=false;nameStep();} else {visitor._ageAfterGender=true;genderStep();}});
   }
   function nameStep() {
     stage = 'name-input';
@@ -319,9 +319,12 @@
   }
   function start() {
     messages.innerHTML=''; choices.innerHTML=''; input.value='';
-    visitor={name:'',address:'',gender:'',age:''}; welcomed=false;
-    bubble(text('నమస్కారమండీ! నేను గోదారోడు. మన MVS UNIVERSEలో మీకు దారి చూపే డిజిటల్ సహాయకుడిని.','Namaskaram! I am Godarodu, your digital guide to MVS UNIVERSE.'));
-    genderStep();
+    visitor={name:'',address:'',gender:'',age:''}; welcomed=false; stage='intro';
+    bubble(text('నమస్కారమండీ! నేను గోదారోడు. మీ వివరాలు చెప్పాలనుకుంటే చెప్పండి. లేదంటే నేరుగా మన మాటలు మొదలుపెడదాం.','Namaskaram! I am Godarodu. You can share a little about yourself, or we can go straight to our conversation.'));
+    replies([choice(text('మీ వివరాలు చెప్పండి','Share your details'),'details'),choice(text('స్కిప్','Skip'),'skip')],v=>{
+      if(v==='details') ageStep();
+      else {stage='menu';welcomed=true;visitor={name:'',address:'',gender:'',age:''};bubble(text('సరే అండీ! మన మాటలు మొదలుపెడదాం. మీకు ఏ Space గురించి తెలుసుకోవాలనుంది?','Of course! Let us begin. Which Space would you like to explore?'));menu();}
+    });
   }
   function handle(value) {
     value=value.trim().slice(0,60); if(!value)return;
