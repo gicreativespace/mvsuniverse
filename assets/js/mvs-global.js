@@ -72,6 +72,8 @@
   function greet() { return text('నమస్కారమండీ','Namaskaram'); }
 
   function cosmicLogo(id) {
+    const sparkHalo = id === "header" ? "#ffffff" : "#ffcf50";
+    const sparkCore = id === "header" ? "#ffffff" : "#fff1a5";
     return `<span class="mvs-cosmic-logo" aria-hidden="true">
       <svg viewBox="0 0 220 170" focusable="false">
         <defs>
@@ -83,12 +85,12 @@
             <ellipse rx="96" ry="32" fill="none" stroke="url(#mvs-gold-${id})" stroke-width="3"/>
           </g>
         </g>
-        <g transform="translate(110 80) rotate(-23)"><g class="mvs-cosmic-spark"><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5;1" calcMode="discrete" dur="6s" repeatCount="indefinite"/><circle r="8" fill="#ffcf50" opacity=".25"/><circle r="4" fill="#fff1a5"/><animateMotion dur="6s" repeatCount="indefinite" path="M96 0 A96 32 0 1 1 -96 0 A96 32 0 1 1 96 0"/></g></g>
+        <g transform="translate(110 80) rotate(-23)"><g class="mvs-cosmic-spark"><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5;1" calcMode="discrete" dur="6s" repeatCount="indefinite"/><circle r="8" fill="${sparkHalo}" opacity=".25"/><circle r="4" fill="${sparkCore}"/><animateMotion dur="6s" repeatCount="indefinite" path="M96 0 A96 32 0 1 1 -96 0 A96 32 0 1 1 96 0"/></g></g>
         <circle cx="110" cy="80" r="60" fill="url(#mvs-planet-${id})" stroke="#ac91e6" stroke-width="1.5"/>
         <text x="110" y="94" text-anchor="middle" font-family="Arial,sans-serif" font-size="42" font-weight="800" fill="#fff">MVS</text>
         <g transform="translate(110 80) rotate(-23)">
           <path d="M-96 0 A96 32 0 0 0 96 0" fill="none" stroke="url(#mvs-gold-${id})" stroke-width="3.5" stroke-linecap="round"/>
-          <g class="mvs-cosmic-spark"><animate attributeName="opacity" values="1;0;1" keyTimes="0;0.5;1" calcMode="discrete" dur="6s" repeatCount="indefinite"/><circle r="8" fill="#ffcf50" opacity=".25"/><circle r="4" fill="#fff1a5"/><animateMotion dur="6s" repeatCount="indefinite" path="M96 0 A96 32 0 1 1 -96 0 A96 32 0 1 1 96 0"/></g>
+          <g class="mvs-cosmic-spark"><animate attributeName="opacity" values="1;0;1" keyTimes="0;0.5;1" calcMode="discrete" dur="6s" repeatCount="indefinite"/><circle r="8" fill="${sparkHalo}" opacity=".25"/><circle r="4" fill="${sparkCore}"/><animateMotion dur="6s" repeatCount="indefinite" path="M96 0 A96 32 0 1 1 -96 0 A96 32 0 1 1 96 0"/></g>
         </g>
       </svg><span class="mvs-cosmic-word">UNIVERSE<span class="mvs-cosmic-tag" data-te="మనం · విశ్వం · సూక్ష్మం" data-en="Manam · Vishwam · Sookshmam">మనం · విశ్వం · సూక్ష్మం</span></span></span>`;
   }
