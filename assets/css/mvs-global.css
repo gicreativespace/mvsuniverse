@@ -663,3 +663,31 @@ body.mvs-welcome-open.mvs-home-revealing main{
 #mvs-welcome-screen.is-orbiting .mvs-orbit-planet{animation-duration:2.4s}
 #mvs-welcome-screen.is-orbiting .mvs-orbit-stage{opacity:1}
 @media(prefers-reduced-motion:reduce){#mvs-welcome-screen.is-orbiting .mvs-orbit-stage{animation:none!important}}
+
+
+/* Opening screen: soften the galaxy, keeping the brand in focus */
+#mvs-welcome-screen::before{
+ filter:blur(14px) brightness(.78) saturate(.85)!important;
+}
+:root[data-theme="dark"] #mvs-welcome-screen::before{
+ filter:blur(14px) brightness(.72) saturate(.85)!important;
+}
+:root[data-theme="dark"] #mvs-welcome-screen::after{
+ background:radial-gradient(ellipse at 50% 45%,rgba(12,13,30,.32),rgba(5,8,20,.64) 85%),linear-gradient(135deg,rgba(7,10,24,.22),rgba(12,9,29,.32))!important;
+}
+:root[data-theme="light"] #mvs-welcome-screen::before{
+ filter:blur(14px) brightness(1.15) saturate(.55)!important;
+}
+:root[data-theme="light"] #mvs-welcome-screen::after{
+ background:radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.76),rgba(248,247,252,.88) 85%)!important;
+}
+#mvs-welcome-screen .mvs-orbit-core .mvs-cosmic-word{
+ color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.65);
+}
+:root[data-theme="light"] #mvs-welcome-screen .mvs-orbit-core .mvs-cosmic-word{
+ color:#302044;text-shadow:none;
+}
+/* Keep the intro hidden throughout the transition to the home screen. */
+#mvs-welcome-screen.is-home-revealing .mvs-welcome-intro,
+#mvs-welcome-screen.is-home-revealing .mvs-welcome-wish,
+#mvs-welcome-screen.is-home-revealing .mvs-orbit-stage{display:none!important}
