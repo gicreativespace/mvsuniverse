@@ -69,7 +69,7 @@
   const header = document.createElement('header');
   header.className = 'mvs-global-header';
   header.innerHTML =
-    '<a class="mvs-brand" href="' + url('index.html') + '" aria-label="MVS Universe home"><img class="mvs-brand-logo" src="' + url('assets/logo/favicon.ico') + '" alt="MVS Universe"></a>' +
+    '<a class="mvs-brand" href="' + url('index.html') + '" aria-label="MVS Universe home"><img class="mvs-brand-logo" src="' + url('assets/logo/favicon.ico') + '" alt="MVS Universe"><span class="mvs-brand-dark" aria-hidden="true"><strong>MVS</strong><span>UNIVERSE</span></span></a>' +
     '<nav class="mvs-nav" id="mvs-nav" aria-label="Main navigation">' +
       '<a href="' + url('index.html') + '" data-mvs="universe"></a>' +
       '<a href="' + url('index.html') + '#meetho-maa-maata" data-mvs="words"></a>' +
