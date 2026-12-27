@@ -629,3 +629,28 @@ body.mvs-welcome-open.mvs-home-revealing main{
 .mvs-global-header .mvs-install[hidden]{display:none!important}
 @media(max-width:620px){.mvs-global-header .mvs-install:not([hidden]){padding:6px 9px;font-size:.75rem;gap:4px;min-height:34px}.mvs-global-header .mvs-install-icon{width:15px;height:15px}}
 @media(max-width:360px){.mvs-global-header .mvs-install:not([hidden]){padding:5px 7px;font-size:.68rem;gap:3px}}
+
+/* Entry brand: one centered, responsive logo + wordmark + tagline group */
+#mvs-welcome-screen .mvs-orbit-core{
+ width:auto;height:auto;max-width:90vw;display:flex;align-items:center;justify-content:center;
+}
+#mvs-welcome-screen .mvs-orbit-core .mvs-cosmic-logo{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ width:auto;height:auto;gap:clamp(8px,1.5vh,16px);
+}
+#mvs-welcome-screen .mvs-orbit-core .mvs-cosmic-logo svg{
+ display:block;width:clamp(165px,42vw,300px);height:auto;flex-shrink:0;
+}
+#mvs-welcome-screen .mvs-orbit-core .mvs-cosmic-word{
+ position:static;transform:none;display:flex;flex-direction:column;align-items:center;
+ gap:clamp(5px,1vh,10px);text-align:center;padding:0;
+ font-size:clamp(1.55rem,5vw,3.4rem);letter-spacing:.17em;
+}
+#mvs-welcome-screen .mvs-orbit-core .mvs-cosmic-tag{
+ text-align:center;font-size:clamp(.95rem,3.2vw,1.6rem);line-height:1.5;
+}
+@media(max-height:480px){
+ #mvs-welcome-screen .mvs-orbit-core .mvs-cosmic-logo svg{width:clamp(110px,30vh,165px)}
+ #mvs-welcome-screen .mvs-orbit-core .mvs-cosmic-word{font-size:1.4rem;gap:4px}
+ #mvs-welcome-screen .mvs-orbit-core .mvs-cosmic-tag{font-size:.9rem}
+}
