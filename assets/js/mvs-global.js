@@ -66,10 +66,34 @@
   const currentSpace = spaces.find(s => location.pathname.toLowerCase().includes('/' + s.slug + '/')) || null;
   let visitor = {name:'', address:''}, stage = 'closed', welcomed = false;
 
+  function cosmicLogo(id) {
+    return `<span class="mvs-cosmic-logo" aria-hidden="true">
+      <svg viewBox="0 0 220 170" focusable="false">
+        <defs>
+          <radialGradient id="mvs-planet-${id}" cx="28%" cy="22%" r="85%"><stop stop-color="#9278d3"/><stop offset=".48" stop-color="#483274"/><stop offset="1" stop-color="#1c1238"/></radialGradient>
+          <linearGradient id="mvs-gold-${id}"><stop stop-color="#b78020"/><stop offset=".45" stop-color="#ffe58b"/><stop offset=".75" stop-color="#f6bc39"/><stop offset="1" stop-color="#b78020"/></linearGradient>
+        </defs>
+        <g transform="translate(110 80) rotate(-23)">
+          <g class="mvs-cosmic-orbit">
+            <ellipse rx="96" ry="32" fill="none" stroke="url(#mvs-gold-${id})" stroke-width="3"/>
+          </g>
+        </g>
+        <circle cx="110" cy="80" r="60" fill="url(#mvs-planet-${id})" stroke="#ac91e6" stroke-width="1.5"/>
+        <text x="110" y="94" text-anchor="middle" font-family="Arial,sans-serif" font-size="42" font-weight="800" fill="#fff">MVS</text>
+        <g transform="translate(110 80) rotate(-23)">
+          <path d="M-96 0 A96 32 0 0 0 96 0" fill="none" stroke="url(#mvs-gold-${id})" stroke-width="3.5" stroke-linecap="round"/>
+          <g class="mvs-cosmic-spark">
+            <circle r="8" fill="#ffcf50" opacity=".25"/><circle r="4" fill="#fff1a5"/>
+            <animateMotion dur="6s" repeatCount="indefinite" path="M96 0 A96 32 0 1 1 -96 0 A96 32 0 1 1 96 0"/>
+          </g>
+        </g>
+      </svg><span class="mvs-cosmic-word">UNIVERSE</span></span>`;
+  }
+
   const header = document.createElement('header');
   header.className = 'mvs-global-header';
   header.innerHTML =
-    '<a class="mvs-brand" href="' + url('index.html') + '" aria-label="MVS Universe home"><img class="mvs-brand-logo" src="' + url('assets/logo/favicon.ico') + '" alt="MVS Universe"><span class="mvs-brand-dark" aria-hidden="true"><strong>MVS</strong><span>UNIVERSE</span></span></a>' +
+    '<a class="mvs-brand" href="' + url('index.html') + '" aria-label="MVS Universe home">' + cosmicLogo('header') + '</a>' +
     '<nav class="mvs-nav" id="mvs-nav" aria-label="Main navigation">' +
       '<a href="' + url('index.html') + '" data-mvs="universe"></a>' +
       '<a href="' + url('index.html') + '#meetho-maa-maata" data-mvs="words"></a>' +
@@ -366,6 +390,11 @@
 
   // First-visit welcome: optional name, a full-screen wish, then automatic cosmic-orbit entry.
   const welcome = document.getElementById('mvs-welcome-screen');
+  const welcomeBrand = welcome && welcome.querySelector('.mvs-welcome-brand h1');
+  if (welcomeBrand) {
+    welcomeBrand.innerHTML = cosmicLogo('welcome');
+    welcomeBrand.setAttribute('aria-label','MVS Universe');
+  }
   if (welcome) {
     const seenKey = 'mvs-universe-welcome-completed';
     let seen = false;
