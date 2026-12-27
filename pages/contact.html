@@ -83,9 +83,9 @@ document.getElementById('contact-share').addEventListener('click', async functio
  const url=new URL('../',location.href).href;
  const language=document.documentElement.lang==='en'?'en':'te';
  const message=language==='en'
-  ? "🌌 MVS UNIVERSE\n\nFor your digital needs, ideas and creative solutions, explore MVS UNIVERSE.\n\nFive unique spaces. One universe."
-  : "🌌 MVS UNIVERSE\n\nమీ డిజిటల్ అవసరాలకు, ఆలోచనలకు, సృజనాత్మక పరిష్కారాలకు MVS UNIVERSEను అన్వేషించండి.\n\nఐదు ప్రత్యేక స్పేస్‌లు… ఒకే విశ్వం!";
- const fullMessage=message+'\n\n🔗 '+url;
+  ? "✦ MVS UNIVERSE\n\nFor your digital needs, ideas and creative solutions, explore MVS UNIVERSE.\n\nFive unique spaces. One universe."
+  : "✦ MVS UNIVERSE\n\nమీ డిజిటల్ అవసరాలకు, ఆలోచనలకు, సృజనాత్మక పరిష్కారాలకు MVS UNIVERSEను అన్వేషించండి.\n\nఐదు ప్రత్యేక స్పేస్‌లు… ఒకే విశ్వం!";
+ const fullMessage=message+'\n\n◎ '+url;
  try{
   if(navigator.share){await navigator.share({title:'MVS UNIVERSE',text:fullMessage});return;}
  }catch(e){if(e.name==='AbortError')return;}
