@@ -737,3 +737,18 @@ body.mvs-welcome-open.mvs-home-revealing main{
 @media (prefers-reduced-motion: reduce) {
   .mvs-godarodu-spark { display: none; }
 }
+
+
+/* Godarodu · Godavari Flow Signature (chat header only) */
+.mvs-chat-head .mvs-chat-head-copy{display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0}
+.mvs-chat-head-copy strong{font-weight:750;letter-spacing:.015em}
+.mvs-flow-signature{display:block;width:clamp(90px,25vw,150px);height:20px;overflow:hidden;pointer-events:none}
+.mvs-flow-signature svg{display:block;width:100%;height:100%;overflow:visible}
+.mvs-flow-gold,.mvs-flow-purple{transform-box:fill-box;transform-origin:center}
+.mvs-flow-gold{animation:mvs-flow-gold 4s ease-in-out infinite}
+.mvs-flow-purple{animation:mvs-flow-purple 5s ease-in-out infinite}
+.mvs-flow-light{offset-path:path("M2 10 Q23 0 45 10 T89 10 T133 10 T178 10");offset-rotate:0deg;animation:mvs-flow-light 4s linear infinite;filter:drop-shadow(0 0 3px #e7bd70)}
+@keyframes mvs-flow-gold{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(1px) scaleY(.75)}}
+@keyframes mvs-flow-purple{0%,100%{transform:translateY(0) scaleY(.8)}50%{transform:translateY(-2px) scaleY(1.1)}}
+@keyframes mvs-flow-light{0%{offset-distance:0%;opacity:0}12%,80%{opacity:1}100%{offset-distance:100%;opacity:0}}
+@media(prefers-reduced-motion:reduce){.mvs-flow-gold,.mvs-flow-purple,.mvs-flow-light{animation:none!important}.mvs-flow-light{display:none}}
