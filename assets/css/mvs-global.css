@@ -583,3 +583,10 @@ body.mvs-welcome-open.mvs-home-revealing main{
  .mvs-global-header .mvs-cosmic-word{font-size:clamp(.85rem,3.6vw,1.15rem)}
  .mvs-global-header .mvs-cosmic-tag{font-size:clamp(.56rem,2.45vw,.76rem)}
 }
+
+/* Cosmic entry: use the same approved MVS brand at the centre of the orbit */
+#mvs-welcome-screen .mvs-orbit-core{width:auto;height:auto;background:none;box-shadow:none;border-radius:0;display:grid;place-items:center}
+#mvs-welcome-screen .mvs-orbit-core .mvs-cosmic-logo{flex-direction:column;gap:4px}
+#mvs-welcome-screen .mvs-orbit-core .mvs-cosmic-logo svg{width:clamp(100px,25vw,160px);height:auto;filter:drop-shadow(0 0 16px rgba(173,135,255,.35))}
+#mvs-welcome-screen .mvs-orbit-core .mvs-cosmic-word{display:none}
+#mvs-welcome-screen .mvs-orbit-core .mvs-cosmic-spark{display:none}
