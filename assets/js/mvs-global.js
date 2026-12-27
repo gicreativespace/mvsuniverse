@@ -87,7 +87,7 @@
             <animateMotion dur="6s" repeatCount="indefinite" path="M96 0 A96 32 0 1 1 -96 0 A96 32 0 1 1 96 0"/>
           </g>
         </g>
-      </svg><span class="mvs-cosmic-word">UNIVERSE<span class="mvs-cosmic-tag" data-te="మనం · విశ్వం · సూక్ష్మం" data-en="Humanity · Universe · Microcosm">మనం · విశ్వం · సూక్ష్మం</span></span></span>`;
+      </svg><span class="mvs-cosmic-word">UNIVERSE<span class="mvs-cosmic-tag" data-te="మనం · విశ్వం · సూక్ష్మం" data-en="Manam · Vishwam · Sookshmam">మనం · విశ్వం · సూక్ష్మం</span></span></span>`;
   }
 
   const header = document.createElement('header');
@@ -293,7 +293,7 @@
       a.querySelector('strong').textContent = s.te;
       a.querySelector('small').textContent = (lang === 'te' ? s.elementTe : s.elementEn) + ' · ' + (lang === 'te' ? s.descTe : s.descEn);
     });
-    footer.querySelector('.mvs-footer-tagline').textContent = text('మనం · విశ్వం · సూక్ష్మం','Humanity · Universe · Microcosm');
+    footer.querySelector('.mvs-footer-tagline').textContent = text('మనం · విశ్వం · సూక్ష్మం','Manam · Vishwam · Sookshmam');
     footer.querySelector('.mvs-footer-description').textContent = text('ప్రతి ఆలోచన ఒక ఆరంభం. ప్రతి అన్వేషణ ఒక కొత్త ప్రయాణం.','Every idea is a beginning. Every exploration is a new journey.');
     footer.querySelector('.mvs-footer-spaces-title').textContent = text('మా ఐదు స్పేస్‌లు','Our Five Spaces');
     footer.querySelector('.mvs-footer-quick-title').textContent = text('త్వరిత లింకులు','Quick Links');
