@@ -1,35 +1,48 @@
 <!doctype html>
-<html lang="te"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f0ff"><title>సంప్రదించండి | MVS UNIVERSE</title><link rel="stylesheet" href="../assets/css/mvs-global.css">
+<html lang="te"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b20"><title>సంప్రదించండి | MVS UNIVERSE</title><link rel="stylesheet" href="../assets/css/mvs-global.css">
 <style>
-.contact-universe{max-width:900px;margin:0 auto;padding:clamp(20px,5vw,60px) 18px 48px;text-align:center}
-.contact-hero{position:relative;overflow:hidden;border:1px solid rgba(157,129,208,.35);border-radius:30px;padding:30px 20px;background:radial-gradient(ellipse at 50% 0%,rgba(153,116,231,.20),transparent 65%),rgba(153,130,199,.06)}
-.contact-orbit{display:block;width:min(250px,75%);margin:0 auto 8px}
-.contact-hero h1{margin:8px 0;font-size:clamp(2rem,6vw,3.5rem);letter-spacing:.035em}
-.contact-hero p{max-width:610px;margin:12px auto;line-height:1.8}
-.contact-kicker{font-size:.78rem;letter-spacing:.18em;color:#9271bd;font-weight:700}
-.contact-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px 0}
-.contact-link{display:flex;align-items:center;gap:14px;text-align:left;padding:18px;border:1px solid rgba(153,126,197,.35);border-radius:20px;background:rgba(153,130,199,.09);color:inherit;text-decoration:none;min-width:0;transition:transform .2s}
-.contact-link:hover{transform:translateY(-2px)}
-.contact-link svg{width:24px;height:24px;flex-shrink:0}
-.contact-icon{display:grid;place-items:center;flex-shrink:0;width:46px;height:46px;border-radius:15px;background:rgba(145,108,204,.16);color:#9875ca}
-.contact-link strong,.contact-link small{display:block;overflow-wrap:anywhere}
-.contact-link small{font-size:.8rem;opacity:.8;margin-top:4px}
-.contact-arrow{margin-left:auto;opacity:.65}
-.contact-signature{margin:30px 0 0;letter-spacing:.08em;font-weight:600}
-@media(max-width:620px){.contact-links{grid-template-columns:1fr}.contact-link{padding:14px}}
+.contact-universe{max-width:1180px;margin:0 auto;padding:clamp(16px,4vw,56px) clamp(12px,3vw,32px) 28px;box-sizing:border-box}
+.contact-hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid #a999e54d;border-radius:clamp(24px,4vw,44px);background:radial-gradient(ellipse at 50% 38%,#30235d 0%,#15162f 38%,#080c20 75%);color:#f4f0ff;text-align:center;padding:clamp(22px,4vw,52px);box-shadow:0 20px 65px #25164124}
+.contact-stars{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55;background-image:radial-gradient(1px 1px at 20px 32px,#e0d8ff 95%,transparent),radial-gradient(1.5px 1.5px at 76px 92px,#9aaaff 95%,transparent),radial-gradient(1px 1px at 145px 58px,#fff 95%,transparent);background-size:173px 139px,211px 181px,239px 197px}
+.contact-layout{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(18px,4vw,56px)}
+.contact-orbits{position:relative;width:100%;max-width:490px;aspect-ratio:1;margin:auto}
+.contact-orbits .rings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.contact-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:28%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 32% 24%,#7564ae,#332354 65%,#17132e);border:1px solid #c4b0ff;box-shadow:0 0 34px #9d79ff70,inset 0 0 18px #ae90ff50;font:800 clamp(20px,3.2vw,38px)/1 Georgia,serif;letter-spacing:.06em;color:#fff}
+.orbit-link{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:clamp(48px,6vw,70px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:#fff;border:2px solid #e1d8ff;box-shadow:0 0 22px #a28bff55,0 6px 18px #0006;transition:box-shadow .2s,scale .2s;z-index:2}
+.orbit-link:hover,.orbit-link:focus-visible{scale:1.12;box-shadow:0 0 28px #c6b4ff;outline:2px solid #fff;outline-offset:4px}
+.orbit-link svg{width:56%;height:56%;display:block}
+.orbit-link .orbit-label{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);font:600 11px/1.2 Arial,sans-serif;color:#e6ddff;white-space:nowrap;text-shadow:0 1px 5px #000}
+.contact-copy{text-align:left}
+.contact-kicker{font:700 .78rem/1.5 Arial,sans-serif;letter-spacing:.2em;color:#c5b3ff}
+.contact-hero h1{font:700 clamp(2rem,4vw,3.6rem)/1.13 Georgia,serif;letter-spacing:-.025em;margin:12px 0 18px;color:#fff}
+.contact-copy p{font-size:clamp(1rem,1.5vw,1.18rem);line-height:1.7;color:#e3dff4;margin:0 0 16px}
+.contact-copy .te{color:#c6b8e8;font-size:clamp(.95rem,1.3vw,1.08rem)}
+.contact-copy .motto{font-size:.85rem;color:#c5b3ff;letter-spacing:.08em;margin-top:22px}
+.contact-signature{text-align:center;margin:22px 0 0;font:600 .75rem/1.5 Arial,sans-serif;letter-spacing:.18em;color:#88759e}
+@media(max-width:760px){.contact-layout{grid-template-columns:1fr;gap:12px}.contact-copy{text-align:center}.contact-orbits{max-width:360px}.contact-hero{padding:18px 14px 28px}.contact-copy .motto{margin-top:14px}.contact-hero h1{margin:8px 0 12px}}
+@media(prefers-reduced-motion:reduce){.orbit-link{transition:none}}
 </style></head><body>
-<main class="contact-universe">
-<section class="contact-hero">
-<svg class="contact-orbit" viewBox="0 0 250 115" aria-hidden="true"><g fill="none" stroke="#a48bd4"><ellipse cx="125" cy="57" rx="100" ry="31" transform="rotate(-12 125 57)"/><ellipse cx="125" cy="57" rx="71" ry="23" transform="rotate(-12 125 57)"/></g><g fill="#bda5f3"><circle cx="28" cy="77" r="3"/><circle cx="195" cy="27" r="4"/><circle cx="45" cy="18" r="1.5"/><circle cx="218" cy="91" r="1.5"/></g><circle cx="125" cy="57" r="30" fill="#9574c7" opacity=".2"/><circle cx="125" cy="57" r="23" fill="#684990"/><g fill="none" stroke="white" stroke-width="2" stroke-linejoin="round"><rect x="111" y="48" width="28" height="19" rx="3"/><path d="M112 50l13 10 13-10"/></g></svg>
-<div class="contact-kicker">MVS UNIVERSE</div>
-<h1 data-te="సంప్రదించండి" data-en="Contact Us">సంప్రదించండి</h1>
-<p data-te="మీకేదైనా ఆలోచన ఉందా? మా రచనలు, భక్తి, విద్య, డిజిటల్ ప్రాజెక్టులు లేదా సృజనాత్మక పనుల గురించి తెలుసుకోవాలనుకుంటున్నారా? మీ సూచనలు, సహకార ఆలోచనలను మాతో పంచుకోండి." data-en="Have an idea or a question about our writing, devotion, education, digital projects or creative work? Share your suggestions and collaboration ideas with us.">మీకేదైనా ఆలోచన ఉందా? మా రచనలు, భక్తి, విద్య, డిజిటల్ ప్రాజెక్టులు లేదా సృజనాత్మక పనుల గురించి తెలుసుకోవాలనుకుంటున్నారా? మీ సూచనలు, సహకార ఆలోచనలను మాతో పంచుకోండి.</p>
-</section>
-<div class="contact-links">
-<a class="contact-link" href="https://wa.me/918985361991" target="_blank" rel="noopener"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21l2-6a9 9 0 1 1 4 4z"/><path d="M9 7c-3 4 4 11 8 7l-3-2-2 2-3-4 2-1z"/></svg></span><span><strong>WhatsApp</strong><small>Chat on WhatsApp</small></span><span class="contact-arrow">↗</span></a>
-<a class="contact-link" href="mailto:surendramasina@gmail.com"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg></span><span><strong>Gmail</strong><small>surendramasina@gmail.com</small></span><span class="contact-arrow">↗</span></a>
-<a class="contact-link" href="tel:+918985361991"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 3l4 5-3 3c2 3 3 4 6 5l3-3 4 4c-1 4-4 5-8 3C7 17 3 12 3 7c0-2 2-4 4-4z"/></svg></span><span><strong>Phone</strong><small>+91 89853 61991</small></span><span class="contact-arrow">↗</span></a>
-<a class="contact-link" href="https://www.instagram.com/venkatasurendra.masina?gwpx=MW5oNHdwYWY0OWF2Zw==" target="_blank" rel="noopener"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span><strong>Instagram</strong><small>@venkatasurendra.masina</small></span><span class="contact-arrow">↗</span></a>
+<main class="contact-universe"><section class="contact-hero" aria-labelledby="contact-title"><div class="contact-stars" aria-hidden="true"></div>
+<div class="contact-layout">
+<div class="contact-orbits" aria-label="Direct contact links">
+<svg class="rings" viewBox="0 0 400 400" aria-hidden="true"><defs><radialGradient id="halo"><stop stop-color="#9d75ff" stop-opacity=".42"/><stop offset="1" stop-color="#9d75ff" stop-opacity="0"/></radialGradient></defs>
+<circle cx="200" cy="200" r="190" fill="url(#halo)"/>
+<g fill="none" stroke="#b6a0ff"><circle cx="200" cy="200" r="168" opacity=".26" stroke-dasharray="2 7"/><circle cx="200" cy="200" r="140" opacity=".65"/><circle cx="200" cy="200" r="105" opacity=".28"/><ellipse cx="200" cy="200" rx="184" ry="72" transform="rotate(-30 200 200)" opacity=".35"/></g>
+<g fill="#dcd2ff"><circle cx="42" cy="86" r="2"/><circle cx="335" cy="80" r="2.5"/><circle cx="55" cy="302" r="2"/><circle cx="345" cy="320" r="1.8"/><circle cx="112" cy="30" r="1.5"/><circle cx="250" cy="368" r="2"/></g></svg>
+<div class="contact-core">MVS</div>
+<a class="orbit-link" style="--x:50%;--y:15%" href="https://wa.me/918985361991" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 0a11.8 11.8 0 0 0-10.2 17.8L0 24l6.4-1.7A11.9 11.9 0 1 0 12 0z"/><path fill="#fff" d="M18.5 14.6c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2l-1 1.2c-.2.2-.4.3-.7.1-2-.9-3.4-1.8-4.7-4-.3-.5.3-.5.9-1.7.1-.2.1-.4 0-.6L9.3 6.6c-.2-.6-.5-.5-.7-.5H8c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.9c.2.2 2.6 4 6.3 5.6 2.3 1 3.2 1.1 4.4.9 1.4-.2 2.3-1.3 2.6-2.3.2-.9.2-1.7.1-1.9z"/></svg><span class="orbit-label">WhatsApp</span></a>
+<a class="orbit-link" style="--x:85%;--y:50%" href="mailto:surendramasina@gmail.com" aria-label="Email via Gmail">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M2 6l4 3v11H2z"/><path fill="#34A853" d="M18 9l4-3v14h-4z"/><path fill="#EA4335" d="M2 6l10 8 10-8v4l-10 8-10-8z"/><path fill="#C5221F" d="M2 6c0-2 2-3 4-1l0 5z"/><path fill="#FBBC04" d="M22 6c0-2-2-3-4-1v5z"/></svg><span class="orbit-label">Gmail</span></a>
+<a class="orbit-link" style="--x:50%;--y:85%" href="https://www.instagram.com/venkatasurendra.masina" target="_blank" rel="noopener noreferrer" aria-label="Visit Instagram">
+<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ffb900"/><stop offset=".45" stop-color="#f33765"/><stop offset="1" stop-color="#8b35c9"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="6" fill="url(#ig)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="white" stroke-width="1.8"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="white" stroke-width="1.8"/><circle cx="16.5" cy="7.5" r="1.1" fill="white"/></svg><span class="orbit-label">Instagram</span></a>
+<a class="orbit-link" style="--x:15%;--y:50%" href="tel:+918985361991" aria-label="Call us">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#387be8" d="M6.6 2.5l4 4-2.4 3.1c1.5 3.1 3.1 4.7 6.2 6.2l3.1-2.4 4 4-1.6 3.1c-.5 1-1.7 1.4-2.8 1.1C9.7 19.5 4.5 14.3 2.3 6.9c-.3-1.1.1-2.3 1.1-2.8z"/></svg><span class="orbit-label">Call</span></a>
 </div>
-<div class="contact-signature">MVS UNIVERSE</div>
-</main><script src="../assets/js/mvs-global.js"></script></body></html>
+<div class="contact-copy"><div class="contact-kicker" data-te="మమ్మల్ని సంప్రదించండి" data-en="CONTACT US">మమ్మల్ని సంప్రదించండి</div>
+<h1 id="contact-title" data-te="Let's Explore Together" data-en="Let's Explore Together">Let's Explore Together</h1>
+<p data-te="Your ideas, your digital needs — let's explore the possibilities together." data-en="Your ideas, your digital needs — let's explore the possibilities together.">Your ideas, your digital needs — let's explore the possibilities together.</p>
+<p class="te" data-te="మీ ఆలోచనలను, డిజిటల్ అవసరాలను తెలుసుకుని, కలిసి ముందుకు వెళ్లే మార్గాలను అన్వేషిద్దాం." data-en="మీ ఆలోచనలను, డిజిటల్ అవసరాలను తెలుసుకుని, కలిసి ముందుకు వెళ్లే మార్గాలను అన్వేషిద్దాం.">మీ ఆలోచనలను, డిజిటల్ అవసరాలను తెలుసుకుని, కలిసి ముందుకు వెళ్లే మార్గాలను అన్వేషిద్దాం.</p>
+<div class="motto">మనం · విశ్వం · సూక్ష్మం</div></div>
+</div></section><div class="contact-signature">MVS UNIVERSE</div></main>
+<script src="../assets/js/mvs-global.js"></script></body></html>
