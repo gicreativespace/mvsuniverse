@@ -489,6 +489,21 @@
       };
       placeholder();
       window.addEventListener('mvs-language-change', placeholder);
+    } else if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // Returning visitors see the cosmic brand opening, without repeating the name form.
+      welcome.hidden = false;
+      document.body.classList.add('mvs-welcome-open');
+      welcome.classList.add('is-orbiting');
+      window.setTimeout(() => {
+        welcome.classList.remove('is-orbiting');
+        welcome.classList.add('is-home-revealing');
+        document.body.classList.add('mvs-home-revealing');
+        window.setTimeout(() => {
+          welcome.hidden = true;
+          welcome.classList.remove('is-home-revealing');
+          document.body.classList.remove('mvs-welcome-open', 'mvs-home-revealing');
+        }, 500);
+      }, 2400);
     }
   }
 })();
