@@ -654,3 +654,12 @@ body.mvs-welcome-open.mvs-home-revealing main{
  #mvs-welcome-screen .mvs-orbit-core .mvs-cosmic-word{font-size:1.4rem;gap:4px}
  #mvs-welcome-screen .mvs-orbit-core .mvs-cosmic-tag{font-size:.9rem}
 }
+
+/* Match the opening animation to the full 2.4-second entry sequence. */
+#mvs-welcome-screen.is-orbiting .mvs-orbit-stage,
+#mvs-welcome-screen.is-orbiting .mvs-orbit-ring-one,
+#mvs-welcome-screen.is-orbiting .mvs-orbit-ring-two,
+#mvs-welcome-screen.is-orbiting .mvs-orbit-ring-three,
+#mvs-welcome-screen.is-orbiting .mvs-orbit-planet{animation-duration:2.4s}
+#mvs-welcome-screen.is-orbiting .mvs-orbit-stage{opacity:1}
+@media(prefers-reduced-motion:reduce){#mvs-welcome-screen.is-orbiting .mvs-orbit-stage{animation:none!important}}
