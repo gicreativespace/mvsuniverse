@@ -12,7 +12,7 @@
   function refreshThemeButtons() {
     document.querySelectorAll('[data-theme-toggle]').forEach(button => {
       const next = theme === 'dark' ? 'light' : 'dark';
-      button.innerHTML = next === 'light' ? '<span aria-hidden="true">☼</span><span>Light</span>' : '<span aria-hidden="true">☾</span><span>Dark</span>';
+      button.innerHTML = next === 'light' ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>' : '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5Z"/></svg>';
       button.setAttribute('aria-label', next === 'light' ? 'Switch to light mode' : 'Switch to dark mode');
       button.setAttribute('title', next === 'light' ? 'Switch to light mode' : 'Switch to dark mode');
       button.setAttribute('aria-pressed', String(theme === 'dark'));
@@ -102,6 +102,11 @@
       '</div></div>' +
       '<a href="' + url('pages/about.html') + '" data-mvs="about"></a><a href="' + url('pages/contact.html') + '" data-mvs="contact"></a>' +
     '</nav><div class="mvs-header-actions"><button class="mvs-install" id="mvs-install" type="button" hidden><svg class="mvs-install-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Install App</span></button><button class="mvs-theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme"></button><button class="mvs-language" id="mvs-language" type="button"></button><button class="mvs-menu-button" id="mvs-menu" type="button" aria-expanded="false" aria-label="Open navigation">☰</button></div>';
+  const brandGroup = document.createElement('div');
+  brandGroup.className = 'mvs-brand-group';
+  header.insertBefore(brandGroup, header.firstChild);
+  brandGroup.append(header.querySelector('.mvs-brand'), header.querySelector('#mvs-install'));
+  header.querySelector('#mvs-menu').innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
   document.body.insertBefore(header, document.body.firstChild);
   document.body.classList.add('mvs-hide-old-nav');
   const oldHeader = Array.from(document.body.children).find(el => el.tagName === 'HEADER' && !el.classList.contains('mvs-global-header'));
@@ -273,7 +278,10 @@
 
   function applyLanguage() {
     document.documentElement.lang = lang;
-    document.getElementById('mvs-language').textContent = lang === 'te' ? 'English' : 'తెలుగు';
+    const languageButton = document.getElementById('mvs-language');
+    languageButton.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>';
+    languageButton.setAttribute('aria-label', lang === 'te' ? 'Switch to English' : 'తెలుగులోకి మార్చండి');
+    languageButton.title = lang === 'te' ? 'Switch to English' : 'తెలుగులోకి మార్చండి';
     document.getElementById('mvs-menu').setAttribute('aria-label', text('నావిగేషన్ తెరవండి','Open navigation'));
     header.querySelector('[data-mvs="universe"]').textContent = text('విశ్వం','Universe');
     header.querySelector('[data-mvs="words"]').textContent = text('మీతో మా మాట','A Word with You');
@@ -351,7 +359,7 @@
     const nav = document.getElementById('mvs-nav');
     const isOpen = nav.classList.toggle('open');
     document.getElementById('mvs-menu').setAttribute('aria-expanded', String(isOpen));
-    document.getElementById('mvs-menu').textContent = isOpen ? '×' : '☰';
+    document.getElementById('mvs-menu').innerHTML = isOpen ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>' : '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
   });
   const dropdown = document.getElementById('mvs-dropdown');
   dropdown.querySelector('button').addEventListener('click', () => {
