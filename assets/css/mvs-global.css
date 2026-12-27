@@ -501,3 +501,21 @@ body.mvs-welcome-open.mvs-home-revealing main{
  .mvs-welcome-brand h1 .mvs-cosmic-logo{width:clamp(140px,40vw,185px)}
 }
 @media(prefers-reduced-motion:reduce){.mvs-cosmic-orbit{animation:none}.mvs-cosmic-spark{display:none}}
+
+/* MVS UNIVERSE horizontal lockup: planet left, wordmark right */
+.mvs-global-header .mvs-cosmic-logo,
+.mvs-welcome-brand h1 .mvs-cosmic-logo{
+ flex-direction:row;align-items:center;justify-content:center;width:auto;gap:8px;
+}
+.mvs-global-header .mvs-cosmic-logo svg{width:64px;flex-shrink:0}
+.mvs-global-header .mvs-cosmic-word{font:700 .85rem/1.2 Arial,sans-serif;letter-spacing:.16em;padding-left:0;white-space:nowrap}
+.mvs-welcome-brand h1 .mvs-cosmic-logo{gap:clamp(8px,2vw,22px);max-width:100%}
+.mvs-welcome-brand h1 .mvs-cosmic-logo svg{width:clamp(125px,20vw,210px);flex-shrink:0}
+.mvs-welcome-brand h1 .mvs-cosmic-word{font:700 clamp(1.3rem,4vw,3rem)/1.2 Arial,sans-serif;letter-spacing:.16em;padding-left:0;white-space:nowrap}
+@media(max-width:620px){
+ .mvs-global-header .mvs-cosmic-logo{gap:3px}
+ .mvs-global-header .mvs-cosmic-logo svg{width:42px}
+ .mvs-global-header .mvs-cosmic-word{font-size:.62rem;letter-spacing:.1em}
+ .mvs-welcome-brand h1 .mvs-cosmic-logo svg{width:clamp(95px,29vw,145px)}
+ .mvs-welcome-brand h1 .mvs-cosmic-word{font-size:clamp(1.05rem,5.2vw,1.8rem);letter-spacing:.12em}
+}
