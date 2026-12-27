@@ -260,9 +260,11 @@
     creative:{te:spaces[4].descTe+' కొత్త ఆలోచనలు, ప్రయోగాలు, అభిరుచులు, సృజనాత్మక అనుభవాలకు ఇది వేదిక.',en:spaces[4].descEn+' A place for new ideas, experiments, interests and creative experiences.',href:spaces[4].href},
     contact:{te:'MVS Universe గురించి మీ అభిప్రాయం లేదా సందేశాన్ని పంపాలనుకుంటే Contact పేజీని సందర్శించండి.',en:'To share feedback or send a message about MVS Universe, visit the Contact page.',href:'pages/contact.html'}
   };
+  let lastTopic = null;
   function answer(id) {
     if (id === 'current' && currentSpace) id = currentSpace.id;
     const item = data[id];
+    if (item) lastTopic = id;
     if (!item) { menu(); return; }
     const link = '<br><br><a href="' + url(item.href) + '">' + text('మరింత తెలుసుకోవడానికి ఇక్కడికి వెళ్లండి →','Explore this page →') + '</a>';
     bubble((lang === 'te' ? item.te : item.en) + link, 'bot', true);
@@ -316,7 +318,7 @@
     });
   }
   function start() {
-    messages.innerHTML=''; choices.innerHTML=''; input.value='';
+    messages.innerHTML=''; choices.innerHTML=''; input.value=''; lastTopic=null;
     visitor={name:'',address:'',gender:'',age:''}; welcomed=false; stage='intro';
     bubble(text('నమస్కారమండీ! నేను గోదారోడు. మీ వివరాలు చెప్పాలనుకుంటే చెప్పండి. లేదంటే నేరుగా మన మాటలు మొదలుపెడదాం.','Namaskaram! I am Godarodu. You can share a little about yourself, or we can go straight to our conversation.'));
     replies([choice(text('మీ వివరాలు చెప్పండి','Share your details'),'details'),choice(text('స్కిప్','Skip'),'skip')],v=>{
@@ -324,21 +326,48 @@
       else {stage='menu';welcomed=true;visitor={name:'',address:'',gender:'',age:''};bubble(text('సరే అండీ! మన మాటలు మొదలుపెడదాం. మీకు ఏ Space గురించి తెలుసుకోవాలనుంది?','Of course! Let us begin. Which Space would you like to explore?'));menu();}
     });
   }
-  function handle(value) {
-    value=value.trim().slice(0,60); if(!value)return;
-    input.value=''; bubble(value,'user'); choices.innerHTML='';
-    if(stage==='name-input'){visitor.name=value;salutation();return;}
-    if(stage==='address-input'){visitor.address=value;confirmProfile();return;}
-    if(stage==='menu'){
-      const lower=value.toLowerCase();
-      const found=spaces.find(s=>lower.includes(s.id)||lower.includes(s.te.toLowerCase()));
-      if(lower.includes('about')||lower.includes('మా గురించి')) answer('about');
-      else if(lower.includes('contact')||lower.includes('సంప్రద')) answer('contact');
-      else if(found) answer(found.id);
-      else {bubble(text('మీ ఆలోచనకు సరైన Space ఎంచుకుందాం. కింద ఉన్న ఎంపికల్లో ఒకటి ఎంచుకోండి అండీ.','Let us find the right Space. Please choose an option below.'));menu();}
+  // Local, bilingual knowledge guide. No external AI or personal data transmission.
+  const intentWords = [
+    ['contact', ['contact','email','reach you','get in touch','సంప్రద','మాట్లాడాలి']],
+    ['about', ['mvs universe','mvs univ','about us','about mvs','మా గురించి','విశ్వం అంటే']],
+    ['digital', ['website','web site','web design','app development','application','digital','software','వెబ్','వెబ్సైట్','వెబ్‌సైట్','డిజిటల్','యాప్']],
+    ['writings', ['writing','poem','poetry','story','stories','కవిత','కథ','రచన','రచనలు']],
+    ['devotional', ['devotional','devotion','spiritual','temple','bhakti','భక్తి','ఆధ్యాత్మిక','దేవాలయ','స్తోత్ర']],
+    ['education', ['education','learning','school','study','విద్య','చదువు','పాఠం','పాఠశాల']],
+    ['creative', ['creative','branding','logo','graphic design','poster','సృజన','డిజైన్','లోగో','బ్రాండింగ్','పోస్టర్']]
+  ];
+  function guide(value) {
+    const lower=value.toLowerCase().trim();
+    if (/not interested|no thanks|stop|ఆసక్తి లేదు|వద్దు|ఇష్టం లేదు/.test(lower)) {
+      choices.innerHTML='';
+      bubble(text('సరేనండీ. మీకు అవసరమైనప్పుడు అడగండి.','Of course. Ask whenever you need anything.'));
       return;
     }
-    bubble(text('దయచేసి పైన ఉన్న ఎంపికల్లో ఒకటి ఎంచుకోండి.','Please select one of the options above.'));
+    if (/^(hi|hello|hey|నమస్కారం|నమస్తే)[! .]*$/.test(lower)) {
+      bubble(greet() + text('! చెప్పండీ, ఏ విషయం గురించి తెలుసుకోవాలనుంది?','! What would you like to explore?')); return;
+    }
+    if (/^(thanks|thank you|ధన్యవాదాలు|థాంక్యూ)[! .]*$/.test(lower)) {
+      bubble(text('మీకు ఉపయోగపడినందుకు సంతోషమండీ.','You are welcome!')); return;
+    }
+    if (/^(menu|spaces|మెనూ|స్పేస్‌లు)$/.test(lower)) {menu();return;}
+    if (lastTopic && /^(open|open page|open this|పేజీ తెరవండి|తెరవండి)[! .]*$/.test(lower)) {
+      location.href=url(data[lastTopic].href); return;
+    }
+    const match=intentWords.find(([id,words])=>words.some(w=>lower.includes(w)));
+    if(match){answer(match[0]);return;}
+    if(lastTopic && /^(more|tell me more|ఇంకా|ఇంకా చెప్పండి)[! .]*$/.test(lower)){
+      answer(lastTopic);return;
+    }
+    bubble(text('ఈ విషయం గురించి నా దగ్గర నిర్ధారించిన సమాచారం లేదండీ. మన ఐదు Spaces లేదా Contact పేజీ ద్వారా తెలుసుకోవచ్చు.','I do not have confirmed information on that yet. You can explore our five Spaces or the Contact page.'));
+    menu();
+  }
+  function handle(value) {
+    value=value.trim().slice(0,500); if(!value)return;
+    input.value=''; bubble(value,'user'); choices.innerHTML='';
+    if(stage==='name-input'){visitor.name=value.slice(0,60);salutation();return;}
+    if(stage==='address-input'){visitor.address=value.slice(0,60);confirmProfile();return;}
+    if(stage==='menu'){guide(value);return;}
+    bubble(text('ముందుగా పైన ఉన్న ఎంపికల్లో ఒకటి ఎంచుకోండి.','Please select one of the options above.'));
   }
   function open() {
     overlay.hidden = false;
