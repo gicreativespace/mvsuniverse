@@ -482,3 +482,22 @@ body.mvs-welcome-open.mvs-home-revealing main{
 :root[data-theme="dark"] .mvs-global-header .mvs-brand-dark{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;color:#fff!important;gap:3px;text-shadow:0 0 14px rgba(190,172,255,.35)}
 :root[data-theme="dark"] .mvs-global-header .mvs-brand-dark strong{font:900 clamp(1.45rem,3vw,1.85rem)/1 Georgia,serif;letter-spacing:.07em;color:#fff!important}
 :root[data-theme="dark"] .mvs-global-header .mvs-brand-dark span{font:700 .53rem/1.2 Arial,sans-serif;letter-spacing:.22em;color:#eee8ff!important;margin:0}
+
+/* Cosmic identity: identical proportions in both themes */
+.mvs-global-header .mvs-brand{display:inline-flex;flex-shrink:0;text-decoration:none}
+.mvs-cosmic-logo{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1;vertical-align:middle}
+.mvs-cosmic-logo svg{display:block;width:100%;height:auto;overflow:visible}
+.mvs-global-header .mvs-cosmic-logo{width:76px}
+.mvs-cosmic-word{font:700 .65rem/1.15 Arial,sans-serif;letter-spacing:.19em;padding-left:.19em;color:#35234f!important}
+:root[data-theme="dark"] .mvs-cosmic-word{color:#eee5ff!important;text-shadow:0 0 10px rgba(188,157,255,.4)}
+.mvs-cosmic-orbit{transform-origin:0 0;animation:mvs-cosmic-tilt 8s ease-in-out infinite}
+@keyframes mvs-cosmic-tilt{0%,100%{transform:rotate(0deg)}50%{transform:rotate(5deg)}}
+.mvs-welcome-brand h1 .mvs-cosmic-logo{width:clamp(155px,24vw,245px)}
+.mvs-welcome-brand h1 .mvs-cosmic-word{font:700 clamp(1rem,2.2vw,1.5rem)/1.2 Arial,sans-serif;letter-spacing:.28em;padding-left:.28em}
+:root[data-theme="dark"] .mvs-cosmic-logo svg{filter:drop-shadow(0 0 5px rgba(161,124,245,.22))}
+@media(max-width:620px){
+ .mvs-global-header .mvs-cosmic-logo{width:60px}
+ .mvs-global-header .mvs-cosmic-word{font-size:.52rem;letter-spacing:.13em;padding-left:.13em}
+ .mvs-welcome-brand h1 .mvs-cosmic-logo{width:clamp(140px,40vw,185px)}
+}
+@media(prefers-reduced-motion:reduce){.mvs-cosmic-orbit{animation:none}.mvs-cosmic-spark{display:none}}
