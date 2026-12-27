@@ -691,3 +691,32 @@ body.mvs-welcome-open.mvs-home-revealing main{
 #mvs-welcome-screen.is-home-revealing .mvs-welcome-intro,
 #mvs-welcome-screen.is-home-revealing .mvs-welcome-wish,
 #mvs-welcome-screen.is-home-revealing .mvs-orbit-stage{display:none!important}
+
+
+/* Godarodu: floating, transparent launcher and theme-aware shared chat */
+.mvs-godarodu-launch{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;gap:0;touch-action:none;user-select:none;z-index:1200}
+.mvs-godarodu-launch .mvs-godarodu-avatar{width:62px;height:62px;border:0;background:transparent;filter:drop-shadow(0 3px 8px #7853a95c)}
+.mvs-godarodu-avatar svg{width:100%;height:100%;display:block}
+.mvs-godarodu-launch .mvs-launch-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mvs-godarodu-launch:focus-visible{outline:2px solid #c59a4f;outline-offset:3px}
+.mvs-chat-overlay{background:transparent!important;backdrop-filter:none!important;pointer-events:none;padding:18px;z-index:1300}
+.mvs-chat-window{pointer-events:auto;position:relative;width:min(410px,calc(100vw - 24px));height:min(620px,calc(100dvh - 36px));border-radius:24px;box-shadow:0 18px 65px #21152f40}
+.mvs-chat-head{touch-action:none;cursor:grab;user-select:none}
+.mvs-chat-head:active{cursor:grabbing}
+.mvs-chat-bubble{white-space:pre-line}
+.mvs-chat-choices{flex-shrink:0;max-height:min(180px,30dvh)}
+.mvs-chat-messages{min-height:0}
+.mvs-chat-form{flex-shrink:0}
+:root[data-theme="dark"] .mvs-chat-window{background:#181329;color:#f2eaff;border-color:#49385e}
+:root[data-theme="dark"] .mvs-chat-head,:root[data-theme="dark"] .mvs-chat-form{background:#251b38;border-color:#49385e}
+:root[data-theme="dark"] .mvs-chat-head small,:root[data-theme="dark"] .mvs-chat-head button{color:#d7c4ee}
+:root[data-theme="dark"] .mvs-chat-messages{background:radial-gradient(ellipse at top,#302144,#181329 70%)}
+:root[data-theme="dark"] .mvs-chat-bubble.bot,:root[data-theme="dark"] .mvs-chat-choice{background:#302342;color:#f2eaff;border-color:#554269}
+:root[data-theme="dark"] .mvs-chat-bubble.user,:root[data-theme="dark"] .mvs-chat-form button{background:#7651a5;color:#fff}
+:root[data-theme="dark"] .mvs-chat-form input{background:#1c152c;color:#fff;border-color:#554269}
+:root[data-theme="dark"] .mvs-chat-bubble a{color:#d8b9ff}
+@media(max-width:600px){
+ .mvs-chat-overlay{padding:10px;align-items:flex-end}
+ .mvs-chat-window{width:min(410px,calc(100vw - 20px));height:min(580px,calc(100dvh - 20px));border-radius:22px}
+ .mvs-godarodu-launch .mvs-godarodu-avatar{width:56px;height:56px}
+}
