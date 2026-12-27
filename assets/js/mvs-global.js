@@ -399,7 +399,15 @@
   // First-visit welcome: optional name, a full-screen wish, then automatic cosmic-orbit entry.
   const welcome = document.getElementById('mvs-welcome-screen');
   const orbitCore = welcome && welcome.querySelector('.mvs-orbit-core');
-  if (orbitCore) orbitCore.innerHTML = cosmicLogo('orbit-entry');
+  if (orbitCore) {
+    orbitCore.innerHTML = cosmicLogo('orbit-entry');
+    const entryTag = orbitCore.querySelector('.mvs-cosmic-tag');
+    const updateEntryTag = () => {
+      if (entryTag) entryTag.textContent = text('మనం · విశ్వం · సూక్ష్మం', 'Manam · Vishwam · Sookshmam');
+    };
+    updateEntryTag();
+    window.addEventListener('mvs-language-change', updateEntryTag);
+  }
   const welcomeBrand = welcome && welcome.querySelector('.mvs-welcome-brand h1');
   if (welcomeBrand) {
     welcomeBrand.innerHTML = cosmicLogo('welcome');
@@ -461,7 +469,7 @@
             welcome.classList.add('is-home-revealing');
             document.body.classList.add('mvs-home-revealing');
             window.setTimeout(finishEntry, 500);
-          }, 1200);
+          }, 2400);
         }, 500);
       };
       form?.addEventListener('submit', event => {
