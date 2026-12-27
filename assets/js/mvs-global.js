@@ -398,6 +398,8 @@
 
   // First-visit welcome: optional name, a full-screen wish, then automatic cosmic-orbit entry.
   const welcome = document.getElementById('mvs-welcome-screen');
+  const orbitCore = welcome && welcome.querySelector('.mvs-orbit-core');
+  if (orbitCore) orbitCore.innerHTML = cosmicLogo('orbit-entry');
   const welcomeBrand = welcome && welcome.querySelector('.mvs-welcome-brand h1');
   if (welcomeBrand) {
     welcomeBrand.innerHTML = cosmicLogo('welcome');
