@@ -129,7 +129,7 @@
   const launcher = document.createElement('button');
   launcher.className = 'mvs-godarodu-launch';
   launcher.type = 'button';
-  launcher.innerHTML = '<span class="mvs-godarodu-avatar">గో</span><span class="mvs-launch-label">గోదారోడు</span>';
+  launcher.innerHTML = '<span class="mvs-godarodu-avatar" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><radialGradient id="godarodu-planet"><stop stop-color="#b795ed"/><stop offset=".6" stop-color="#6941a3"/><stop offset="1" stop-color="#30204f"/></radialGradient></defs><circle cx="32" cy="32" r="23" fill="url(#godarodu-planet)"/><ellipse cx="32" cy="32" rx="31" ry="10" transform="rotate(-25 32 32)" fill="none" stroke="#e8bd68" stroke-width="2.5"/><text x="32" y="36" text-anchor="middle" fill="white" font-size="13" font-weight="bold">MVS</text></svg></span><span class="mvs-launch-label">గోదారోడు</span>';
   launcher.setAttribute('aria-label', 'Open Godarodu chat');
   document.body.appendChild(launcher);
 
@@ -215,63 +215,117 @@
       else location.href = url(item.href);
     });
   }
-  function start() {
-    messages.innerHTML = '';
-    choices.innerHTML = '';
-    visitor = {name:'',address:''};
-    welcomed = false;
-    stage = 'name';
-    bubble(text('నమస్కారం! నేను గోదారోడు. గోదావరి ఒడ్డు నుంచి మీకు స్వాగతం!','Namaskaram! I am Godarodu. Greetings from the banks of the Godavari!'));
-    bubble(text('రండి, మీ పేరు చెప్పండి. (ఇష్టమైతే మాత్రమే)','Welcome! May I know your name? (Optional)'));
-    replies([{label:text('పేరు చెప్పాలి','I will share my name'),value:'share'},{label:text('పేరు చెప్పకుండా కొనసాగించాలి','Continue without sharing my name'),value:'skip'}], value => {
-      if (value === 'skip') salutation();
-      else { stage = 'name-input'; input.focus(); }
-    });
+  const choice = (label,value) => ({label,value});
+  function genderStep() {
+    stage = 'gender';
+    bubble(text('మిమ్మల్ని మీరు ఎలా పరిచయం చేసుకోవాలనుకుంటున్నారండీ?', 'How would you like to identify?'));
+    replies([choice(text('పురుషుడు','Male'),'male'),choice(text('స్త్రీ','Female'),'female'),choice(text('ఇతరులు','Other'),'other'),choice(text('చెప్పదలచుకోలేదు','Prefer not to say'),'skip')], v => {visitor.gender=v; ageStep();});
+  }
+  function ageStep() {
+    stage = 'age';
+    bubble(text('ధన్యవాదాలండీ! మీ వయో వర్గం ఎంచుకుంటారా?','Thank you! Would you like to share your age group?'));
+    replies(['0–5','6–12','13–17','18–25','26–35','36–45','46–59','60–74','75+'].map(v=>choice(v,v)).concat([choice(text('చెప్పదలచుకోలేదు','Prefer not to say'),'skip')]),v=>{visitor.age=v; nameStep();});
+  }
+  function nameStep() {
+    stage = 'name-input';
+    bubble(text('మీ పేరు తెలుసుకోవచ్చా అండీ?','May I know your name?'));
+    replies([choice(text('పేరు చెప్పకుండా కొనసాగండి','Continue without a name'),'skip')],()=>{visitor.name=''; salutation();});
+    input.focus();
   }
   function salutation() {
     stage = 'address';
-    bubble(text('మిమ్మల్ని ఎలా సంబోధించాలి? (ఇష్టమైతే మాత్రమే)','How would you like me to address you? (Optional)'));
-    replies([
-      {label:text('అన్నయ్య అని పిలవండి','Use Anna'),value:'అన్నయ్య'},
-      {label:text('అక్క అని పిలవండి','Use Akka'),value:'అక్క'},
-      {label:text('గారు అని పిలవండి','Use a respectful formal address'),value:'గారు'},
-      {label:text('పేరు మాత్రమే పిలవండి','Use my name'),value:'name'},
-      {label:text('ఇది వద్దు, కొనసాగండి','Skip this'),value:'skip'}
-    ], value => { visitor.address = value === 'name' || value === 'skip' ? '' : value; menu(); });
+    const n = visitor.name;
+    bubble(text('మిమ్మల్ని ఎలా పిలిస్తే బాగుంటుందండీ?','How would you like me to address you?'));
+    const options = n ? [choice(n,n),choice(n+' గారు',n+' గారు'),choice('శ్రీ '+n,'శ్రీ '+n),choice('శ్రీమతి '+n,'శ్రీమతి '+n),choice(n+' సర్',n+' సర్'),choice(n+' మేడమ్',n+' మేడమ్')] : [];
+    options.push(choice(text('నా సొంత పిలుపు','My own form of address'),'custom'),choice(text('పిలుపు లేకుండా కొనసాగండి','Continue without a title'),'skip'));
+    replies(options.map(o=>lang==='en' && n && o.value!=='custom' && o.value!=='skip' ? choice(o.value===n?n:o.value.replace(' గారు',' (respectful)').replace('శ్రీమతి ','Mrs. ').replace('శ్రీ ','Mr. ').replace(' సర్',' Sir').replace(' మేడమ్',' Madam'),o.value) : o),v=>{
+      if(v==='custom'){stage='address-input';bubble(text('మీకు నచ్చిన పిలుపు రాయండీ.','Please type your preferred form of address.'));input.focus();}
+      else {visitor.address=v==='skip'?visitor.name:v; confirmProfile();}
+    });
+  }
+  function confirmProfile() {
+    stage='confirm';
+    const g={male:text('పురుషుడు','Male'),female:text('స్త్రీ','Female'),other:text('ఇతరులు','Other'),skip:text('చెప్పలేదు','Not shared')};
+    bubble(text('మీ పరిచయం ఇలా ఉందండీ:','Here is your profile:')+'\n'+text('పేరు: ','Name: ')+(visitor.name||'—')+'\n'+text('లింగం: ','Gender: ')+(g[visitor.gender]||'—')+'\n'+text('వయో వర్గం: ','Age group: ')+(visitor.age==='skip'?'—':visitor.age)+'\n'+text('పిలుపు: ','Address: ')+(addressName()||'—'));
+    bubble(text('ఇలా ఈ పరికరంలో గుర్తుంచుకోమంటారా?','May I remember this on this device?'));
+    replies([choice(text('అవునండీ, నిర్ధారించండి','Confirm'),'yes'),choice(text('మార్చుకోవాలి','Edit'),'edit'),choice(text('సేవ్ చేయకుండా కొనసాగండి','Continue without saving'),'once')],v=>{
+      if(v==='edit'){start();return;}
+      if(v==='yes'){visitor.confirmed=true;saveProfile();}
+      stage='menu'; welcomed=true;
+      bubble(greet()+(addressName()?', '+addressName():'')+text('! మన MVS UNIVERSEకి స్వాగతం. చెప్పండీ, మీకు ఏ విషయంలో సహాయం కావాలి?','! Welcome to MVS UNIVERSE. How may I help you today?'));
+      menu();
+    });
+  }
+  function start() {
+    messages.innerHTML=''; choices.innerHTML=''; input.value='';
+    visitor={name:'',address:'',gender:'',age:''}; welcomed=false;
+    bubble(text('నమస్కారమండీ! నేను గోదారోడు. మన MVS UNIVERSEలో మీకు దారి చూపే డిజిటల్ సహాయకుడిని.','Namaskaram! I am Godarodu, your digital guide to MVS UNIVERSE.'));
+    genderStep();
   }
   function handle(value) {
-    value = value.trim();
-    if (!value) return;
-    bubble(value, 'user');
-    input.value = '';
-    if (stage === 'name-input') {
-      visitor.name = value.slice(0,60);
-      bubble(text('అలాగేనండి ','Thank you, ') + visitor.name + text(' గారు.','.'));
-      salutation();
+    value=value.trim().slice(0,60); if(!value)return;
+    input.value=''; bubble(value,'user'); choices.innerHTML='';
+    if(stage==='name-input'){visitor.name=value;salutation();return;}
+    if(stage==='address-input'){visitor.address=value;confirmProfile();return;}
+    if(stage==='menu'){
+      const lower=value.toLowerCase();
+      const found=spaces.find(s=>lower.includes(s.id)||lower.includes(s.te.toLowerCase()));
+      if(lower.includes('about')||lower.includes('మా గురించి')) answer('about');
+      else if(lower.includes('contact')||lower.includes('సంప్రద')) answer('contact');
+      else if(found) answer(found.id);
+      else {bubble(text('మీ ఆలోచనకు సరైన Space ఎంచుకుందాం. కింద ఉన్న ఎంపికల్లో ఒకటి ఎంచుకోండి అండీ.','Let us find the right Space. Please choose an option below.'));menu();}
       return;
     }
-    if (stage === 'menu') {
-      const lower = value.toLowerCase();
-      const found = spaces.find(s => lower.includes(s.id) || lower.includes(s.te.toLowerCase()));
-      if (lower.includes('about') || lower.includes('మా గురించి')) answer('about');
-      else if (lower.includes('contact') || lower.includes('సంప్రద')) answer('contact');
-      else if (found) answer(found.id);
-      else { bubble(text('క్రింద ఇచ్చిన ఎంపికల్లో ఒకటి ఎంచుకోండి.','Please choose one of the options below.')); menu(); }
-      return;
-    }
-    bubble(text('ధన్యవాదాలు! ముందుగా ఒక ఎంపిక ఎంచుకుందాం.','Thank you! Please choose an option to get started.'));
-    menu();
+    bubble(text('దయచేసి పైన ఉన్న ఎంపికల్లో ఒకటి ఎంచుకోండి.','Please select one of the options above.'));
   }
   function open() {
     overlay.hidden = false;
-    if (stage === 'closed') start();
+    window.dispatchEvent(new Event('mvs-godarodu-open'));
+    if (stage === 'closed') {
+      if (visitor.confirmed) {
+        stage='menu'; welcomed=true;
+        bubble(greet()+(addressName()?', '+addressName():'')+text('! మళ్లీ స్వాగతమండీ. చెప్పండి, మీకు ఎలా సహాయపడగలను?','! Welcome back. How may I help?')); menu();
+      } else start();
+    }
     input.focus();
   }
   function close() { overlay.hidden = true; }
+  // Move the launcher and the open panel independently, keeping both on screen.
+  const panel=overlay.querySelector('.mvs-chat-window');
+  const head=overlay.querySelector('.mvs-chat-head');
+  function draggable(handle, target, key, isLauncher) {
+    let drag=null, moved=false;
+    const place=(x,y)=>{
+      const rect=target.getBoundingClientRect();
+      x=Math.max(0,Math.min(x,window.innerWidth-rect.width));
+      y=Math.max(0,Math.min(y,window.innerHeight-rect.height));
+      target.style.position='fixed'; target.style.left=x+'px'; target.style.top=y+'px'; target.style.right='auto'; target.style.bottom='auto';
+      return {x,y};
+    };
+    const restore=()=>{try {const pos=JSON.parse(localStorage.getItem(key)||'null'); if(pos)place(pos.x,pos.y);}catch(_){}};
+    if(isLauncher) restore();
+    else window.addEventListener('mvs-godarodu-open',restore);
+    handle.addEventListener('pointerdown',e=>{
+      if(e.button!==0 || (!isLauncher && e.target.closest('button')))return;
+      const r=target.getBoundingClientRect(); drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:r.left,top:r.top}; moved=false; handle.setPointerCapture(e.pointerId);
+    });
+    handle.addEventListener('pointermove',e=>{
+      if(!drag||drag.id!==e.pointerId)return;
+      const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+      if(Math.hypot(dx,dy)>5)moved=true;
+      if(moved)place(drag.left+dx,drag.top+dy);
+    });
+    const finish=e=>{if(!drag||drag.id!==e.pointerId)return; if(moved){const r=target.getBoundingClientRect();try{localStorage.setItem(key,JSON.stringify({x:r.left,y:r.top}));}catch(_){}} drag=null;};
+    handle.addEventListener('pointerup',finish);handle.addEventListener('pointercancel',finish);
+    if(isLauncher)handle.addEventListener('click',e=>{if(moved){e.stopImmediatePropagation();moved=false;}},true);
+    window.addEventListener('resize',()=>{if(target.getClientRects().length && target.style.left){const r=target.getBoundingClientRect();place(r.left,r.top);}});
+  }
+  draggable(launcher,launcher,'mvs-godarodu-launch-position',true);
+  draggable(head,panel,'mvs-godarodu-panel-position',false);
   launcher.addEventListener('click', open);
   overlay.querySelector('[data-chat-close]').addEventListener('click', close);
   overlay.querySelector('[data-chat-minimize]').addEventListener('click', close);
-  overlay.querySelector('[data-chat-restart]').addEventListener('click', start);
+  overlay.querySelector('[data-chat-restart]').addEventListener('click', () => { try { localStorage.removeItem(profileKey); } catch (_) {} start(); });
   overlay.addEventListener('click', event => { if (event.target === overlay) close(); });
   overlay.querySelector('#mvs-chat-form').addEventListener('submit', event => { event.preventDefault(); handle(input.value); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && !overlay.hidden) close(); });
@@ -320,6 +374,10 @@
     if (searchBox) {
       searchBox.placeholder = text('క్లయింట్లు, ప్రత్యేకతలు లేదా సేవలను వెతకండి…','Search clients, specialties or services…');
       searchBox.setAttribute('aria-label', text('పోర్ట్‌ఫోలియోలో వెతకండి','Search portfolio'));
+    }
+    if (typeof overlay !== 'undefined' && !overlay.hidden) {
+      if (stage === 'menu') { messages.innerHTML=''; welcomed=false; menu(); }
+      else start();
     }
     window.dispatchEvent(new CustomEvent('mvs-language-change', {detail:{language:lang}}));
   }
