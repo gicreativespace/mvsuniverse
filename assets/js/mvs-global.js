@@ -64,7 +64,12 @@
     {id:'creative',slug:'gi-space',te:'GI Creative Space',en:'GI Creative Space',descTe:'ఊహాశక్తి, కొత్త ఆవిష్కరణలు మరియు అవకాశాలు.',descEn:'Imagination, new ideas and limitless possibilities.',href:'worlds/gi-space/index.html',image:'gi-creative-space.webp',elementTe:'ఆకాశం',elementEn:'Ether',symbol:'✧'}
   ];
   const currentSpace = spaces.find(s => location.pathname.toLowerCase().includes('/' + s.slug + '/')) || null;
-  let visitor = {name:'', address:''}, stage = 'closed', welcomed = false;
+  const profileKey = 'mvs-godarodu-profile';
+  let visitor = {name:'', address:'', gender:'', age:''}, stage = 'closed', welcomed = false;
+  try { const stored = JSON.parse(localStorage.getItem(profileKey) || 'null'); if (stored && stored.confirmed === true) visitor = stored; } catch (_) {}
+  function saveProfile() { try { localStorage.setItem(profileKey, JSON.stringify(visitor)); } catch (_) {} }
+  function addressName() { return visitor.address || visitor.name || ''; }
+  function greet() { return text('నమస్కారమండీ','Namaskaram'); }
 
   function cosmicLogo(id) {
     return `<span class="mvs-cosmic-logo" aria-hidden="true">
@@ -140,13 +145,66 @@
     '<section class="mvs-chat-window" role="dialog" aria-modal="true" aria-label="Godarodu chat">' +
       '<header class="mvs-chat-head"><span class="mvs-godarodu-avatar">గో</span><div class="mvs-chat-head-copy"><strong>గోదారోడు</strong><small></small></div>' +
       '<button type="button" data-chat-restart title="Restart" aria-label="Restart">↻</button><button type="button" data-chat-minimize aria-label="Minimize chat">—</button><button type="button" data-chat-close aria-label="Close chat">×</button></header>' +
-      '<div class="mvs-chat-messages" id="mvs-chat-messages" aria-live="polite"></div><div class="mvs-chat-choices" id="mvs-chat-choices"></div>' +
+      '<div class="mvs-chat-tabs"><button type="button" data-chat-profile></button><button type="button" data-chat-conversation></button></div><div class="mvs-chat-messages" id="mvs-chat-messages" aria-live="polite"></div><div class="mvs-chat-choices" id="mvs-chat-choices"></div>' +
       '<form class="mvs-chat-form" id="mvs-chat-form"><input id="mvs-chat-input" autocomplete="off" maxlength="160"><button type="submit" aria-label="Send">➤</button></form></section>';
   document.body.appendChild(overlay);
   const messages = overlay.querySelector('#mvs-chat-messages');
   const choices = overlay.querySelector('#mvs-chat-choices');
   const input = overlay.querySelector('#mvs-chat-input');
 
+  const profileTab = overlay.querySelector('[data-chat-profile]');
+  const conversationTab = overlay.querySelector('[data-chat-conversation]');
+  const profilePanel = document.createElement('div');
+  profilePanel.className = 'mvs-profile-panel';
+  profilePanel.hidden = true;
+  messages.parentNode.insertBefore(profilePanel, messages);
+  let profileMode = false;
+  function tabLabels() {
+    profileTab.textContent = text('మీ పరిచయం','My Profile');
+    conversationTab.textContent = text('మన మాటలు','Our Conversation');
+    profileTab.setAttribute('aria-pressed', String(profileMode));
+    conversationTab.setAttribute('aria-pressed', String(!profileMode));
+  }
+  function showConversation() {
+    profileMode = false; profilePanel.hidden = true; messages.hidden = false; choices.hidden = false;
+    overlay.querySelector('#mvs-chat-form').hidden = false;
+    tabLabels(); messages.scrollTop = messages.scrollHeight;
+  }
+  function showProfile() {
+    profileMode = true; messages.hidden = true; choices.hidden = true;
+    overlay.querySelector('#mvs-chat-form').hidden = true; profilePanel.hidden = false;
+    profilePanel.replaceChildren();
+    const title = document.createElement('h3'); title.textContent = text('మీ పరిచయం','My Profile'); profilePanel.appendChild(title);
+    const fields = {};
+    function field(key, label, options) {
+      const wrap = document.createElement('label'); wrap.textContent = label;
+      const el = document.createElement(options ? 'select' : 'input');
+      if (options) options.forEach(([v, label]) => {
+        const opt = document.createElement('option'); opt.value=v; opt.textContent=label; el.appendChild(opt);
+      });
+      else { el.type='text'; el.maxLength=60; }
+      el.value = visitor[key] || (options ? 'skip' : '');
+      wrap.appendChild(el); profilePanel.appendChild(wrap); fields[key]=el;
+    }
+    field('name',text('పేరు','Name'));
+    field('gender',text('లింగం','Gender'),[['skip',text('చెప్పదలచుకోలేదు','Prefer not to say')],['male',text('పురుషుడు','Male')],['female',text('స్త్రీ','Female')],['other',text('ఇతరులు','Other')]]);
+    field('age',text('వయో వర్గం','Age group'),[['skip',text('చెప్పదలచుకోలేదు','Prefer not to say')],...['0–5','6–12','13–17','18–25','26–35','36–45','46–59','60–74','75+'].map(v=>[v,v])]);
+    field('address',text('మీకు నచ్చిన పిలుపు','Preferred form of address'));
+    const note = document.createElement('p'); note.textContent = text('సేవ్ చేస్తే ఈ పరికరంలోనే గుర్తుంచుకుంటాను.','If saved, this profile stays on this device.'); profilePanel.appendChild(note);
+    const save = document.createElement('button'); save.type='button'; save.textContent=text('మార్పులు సేవ్ చేయండి','Save changes');
+    save.onclick=()=>{
+      visitor={...visitor,name:fields.name.value.trim(),gender:fields.gender.value,age:fields.age.value,address:fields.address.value.trim(),confirmed:true};
+      saveProfile(); showConversation();
+      if(stage !== 'menu') {stage='menu'; welcomed=true; menu();}
+      bubble(text('మీ పరిచయం సేవ్ అయిందండీ.','Your profile has been saved.'));
+    };
+    profilePanel.appendChild(save);
+    const back = document.createElement('button'); back.type='button'; back.textContent=text('మన మాటలు','Our Conversation'); back.onclick=showConversation; profilePanel.appendChild(back);
+    tabLabels();
+  }
+  profileTab.addEventListener('click', showProfile);
+  conversationTab.addEventListener('click', showConversation);
+  tabLabels();
   function bubble(value, who, html) {
     const node = document.createElement('div');
     node.className = 'mvs-chat-bubble ' + (who || 'bot');
@@ -280,6 +338,7 @@
   }
   function open() {
     overlay.hidden = false;
+    showConversation();
     window.dispatchEvent(new Event('mvs-godarodu-open'));
     if (stage === 'closed') {
       if (visitor.confirmed) {
@@ -325,7 +384,7 @@
   launcher.addEventListener('click', open);
   overlay.querySelector('[data-chat-close]').addEventListener('click', close);
   overlay.querySelector('[data-chat-minimize]').addEventListener('click', close);
-  overlay.querySelector('[data-chat-restart]').addEventListener('click', () => { try { localStorage.removeItem(profileKey); } catch (_) {} start(); });
+  overlay.querySelector('[data-chat-restart]').addEventListener('click', () => { showConversation(); if (visitor.confirmed) { messages.innerHTML=''; stage='menu'; welcomed=false; menu(); } else start(); });
   overlay.addEventListener('click', event => { if (event.target === overlay) close(); });
   overlay.querySelector('#mvs-chat-form').addEventListener('submit', event => { event.preventDefault(); handle(input.value); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && !overlay.hidden) close(); });
@@ -375,10 +434,9 @@
       searchBox.placeholder = text('క్లయింట్లు, ప్రత్యేకతలు లేదా సేవలను వెతకండి…','Search clients, specialties or services…');
       searchBox.setAttribute('aria-label', text('పోర్ట్‌ఫోలియోలో వెతకండి','Search portfolio'));
     }
-    if (typeof overlay !== 'undefined' && !overlay.hidden) {
-      if (stage === 'menu') { messages.innerHTML=''; welcomed=false; menu(); }
-      else start();
-    }
+    tabLabels();
+    if (profileMode) showProfile();
+    if (!overlay.hidden && !profileMode && stage === 'menu') menu();
     window.dispatchEvent(new CustomEvent('mvs-language-change', {detail:{language:lang}}));
   }
   const installButton = header.querySelector('#mvs-install');
